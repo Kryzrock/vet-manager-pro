@@ -1,0 +1,13 @@
+package org.example.DAO.interfaces;
+
+import org.example.models.Adopcion;
+import org.example.models.Mascotas.Mascota;
+
+import java.util.List;
+
+public interface AdopcionDAO {
+    public boolean guardarAdopcion(Adopcion adopcion);
+    public List<Adopcion> obtenerAdopciones();
+    public Adopcion obtenerAdopcionPorId(int id);
+
+}
