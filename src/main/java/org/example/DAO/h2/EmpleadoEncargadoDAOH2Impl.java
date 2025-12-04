@@ -32,10 +32,9 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     public EmpleadoEncargado guardarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado) {
         try {
             Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            String sql = "INSERT INTO " + TABLE_NAME + "(nombre, cargo, dni) VALUES (?, ?, ?)";
+            String sql = "INSERT INTO " + TABLE_NAME + "(nombre, dni) VALUES (?, ?, ?)";
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, empleadoEncargado.getNombre());
-            preparedStatement.setString(2, empleadoEncargado.getCargo());
             preparedStatement.setInt(3, empleadoEncargado.getDni());
             preparedStatement.executeUpdate();
             preparedStatement.close();
@@ -58,9 +57,8 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
             ResultSet resultSet = statement.executeQuery(sql);
             while (resultSet.next()) {
                 String nombre = resultSet.getString("nombre");
-                String cargo = resultSet.getString("cargo");
                 int dni = resultSet.getInt("dni");
-                EmpleadoEncargado empleadoEncargado = new EmpleadoEncargado(nombre, cargo, dni);
+                EmpleadoEncargado empleadoEncargado = new EmpleadoEncargado(nombre, dni);
                 empleadoEncargados.add(empleadoEncargado);
             }
             resultSet.close();
@@ -70,6 +68,31 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
             e.printStackTrace();
         }
         return empleadoEncargados;
+    }
+
+    @Override
+    public EmpleadoEncargado buscarEmpleadoEncargadoPorNombre(String nombreEmpleadoEncargado) {
+        String  sql = "SELECT * FROM " + TABLE_NAME + " WHERE nombre = ?";
+        EmpleadoEncargado empleadoEncargado = null;
+
+        try{
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, nombreEmpleadoEncargado);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if (resultSet.next()){
+
+                String nombre = resultSet.getString("nombre");
+                int documento = resultSet.getInt("dni");
+                empleadoEncargado = new EmpleadoEncargado(nombre, documento);
+            }
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return empleadoEncargado;
     }
 
     @Override
@@ -83,9 +106,8 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
             ResultSet resultSet = preparedStatement.executeQuery();
             if(resultSet.next()){
                 String nombre = resultSet.getString("nombre");
-                String cargo = resultSet.getString("cargo");
                 int documento = resultSet.getInt("dni");
-                empleadoEncargado = new EmpleadoEncargado(nombre, cargo, documento);
+                empleadoEncargado = new EmpleadoEncargado(nombre, documento);
             }
             resultSet.close();
             preparedStatement.close();
@@ -104,7 +126,6 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
             Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, empleadoEncargado.getNombre());
-            preparedStatement.setString(2, empleadoEncargado.getCargo());
             preparedStatement.setInt(3, empleadoEncargado.getDni());
             preparedStatement.setInt(4, dni);
             preparedStatement.executeUpdate();

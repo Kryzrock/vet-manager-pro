@@ -3,17 +3,23 @@ package org.example.models;
 public class EmpleadoEncargado extends Persona {
     private static EmpleadoEncargado instance;
     private String nombre;
-    private String cargo;
+    private String username;
     private int dni;
+    private String password;
+
+    public EmpleadoEncargado(String nombre, String username, int dni, String password) {
+        super(nombre);
+        this.username = username;
+        this.dni = dni;
+        this.password = password;
+    }
 
     private EmpleadoEncargado(String nombre, String cargo , int dni , Persona persona) {
         super(nombre);
-        this.cargo = cargo;
         this.nombre = nombre;
     }
-    public EmpleadoEncargado(String nombre, String cargo , int dni) {
+    public EmpleadoEncargado(String nombre, int dni) {
         super(nombre);
-        this.cargo = cargo;
         this.dni = dni;
     }
 
@@ -23,9 +29,8 @@ public class EmpleadoEncargado extends Persona {
         return instance;
     }
 
-    public String getCargo() {
-        return cargo;
-    }
     public int getDni() {return dni;}
+    public String getPassword() {return password;}
+
 }
 

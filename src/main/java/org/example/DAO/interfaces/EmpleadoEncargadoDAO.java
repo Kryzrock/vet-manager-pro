@@ -11,6 +11,8 @@ public interface EmpleadoEncargadoDAO {
 
     public List<EmpleadoEncargado> obtenerTodosLosEmpleados();
 
+    public EmpleadoEncargado buscarEmpleadoEncargadoPorNombre(String username);
+
     public EmpleadoEncargado obtenerEmpleadoEncargadoPorDNI(int dni);
 
     public void actualizarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado, int dni );
