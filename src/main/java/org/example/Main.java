@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.controller.LoginControllerImpl;
+import org.example.controller.interfaces.LoginController;
 import org.example.ui.LoginView;
 
 public class Main {

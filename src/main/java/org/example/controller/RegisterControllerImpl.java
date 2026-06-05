@@ -14,6 +14,8 @@ public class RegisterControllerImpl implements RegistrerController {
     public RegisterControllerImpl(RegisterView registerView, EmpleadoEncargadoDAO empleadoEncargadoDAO) {
         this.registerView = registerView;
         this.empleadoEncargadoDAO = empleadoEncargadoDAO;
+
+        registerView.setRegistrarAction(e -> registrar());
     }
 
     @Override
@@ -28,8 +30,12 @@ public class RegisterControllerImpl implements RegistrerController {
          return;
         }
         EmpleadoEncargado empleado = new EmpleadoEncargado(nombre, username, dni, password);
+        empleadoEncargadoDAO.guardarEmpleadoEncargado(empleado);
+
+        JOptionPane.showMessageDialog(registerView, "Empleado registrado correctamente");
+
+        registerView.cerrar();
 
     }
-
 
 }

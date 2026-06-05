@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.controller.interfaces.HomeController;
 import org.example.controller.interfaces.LoginController;
@@ -15,6 +16,7 @@ public class LoginControllerImpl implements LoginController {
 
     private LoginView loginView;
     private EmpleadoEncargado empleadoEncargado;
+    private EmpleadoEncargadoDAO empleadoDAO;
 
     public LoginControllerImpl(LoginView view, EmpleadoEncargado empleadoEncargado) {
         this.loginView = view;
@@ -30,8 +32,10 @@ public class LoginControllerImpl implements LoginController {
         String username = loginView.getUsername();
         String password = loginView.getPassword();
 
+        EmpleadoEncargadoDAO dao = new EmpleadoEncargadoDAOH2Impl();
+        empleadoEncargado = dao.buscarEmpleadoEncargadoPorNombre(username);
 
-        empleadoEncargado = EmpleadoEncargadoDAO.buscarEmpleadoEncargadoPorNombre(username);
+
         if (empleadoEncargado == null) {
             JOptionPane.showMessageDialog(loginView, "Usuario no encontrado");
 
@@ -39,16 +43,16 @@ public class LoginControllerImpl implements LoginController {
             return;
         }
 
-        if (empleadoEncargado.getPassword().equals(password)) {
+        if (!empleadoEncargado.getPassword().equals(password)) {
             JOptionPane.showMessageDialog(loginView, "Contraseña incorrecta");
-
+            return;
         }
 
         UserLogeado.getInstance().setEmpleadoEncargado(empleadoEncargado);
         loginView.cerrar();
 
         HomeView menu = new HomeView();
-        new HomeController();
+        new HomeControllerImpl(menu);
         menu.setVisible(true);
 
     }

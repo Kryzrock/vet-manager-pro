@@ -10,7 +10,8 @@ public class UserLogeado {
         if(instance == null){
             instance = new UserLogeado();
         }
-    return null;
+        return null;
+        //return instance;
     }
 
     public EmpleadoEncargado getEmpleadoEncargado() {

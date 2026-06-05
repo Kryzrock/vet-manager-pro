@@ -2,7 +2,6 @@ package org.example.models;
 
 public class EmpleadoEncargado extends Persona {
     private static EmpleadoEncargado instance;
-    private String nombre;
     private String username;
     private int dni;
     private String password;
@@ -16,8 +15,8 @@ public class EmpleadoEncargado extends Persona {
 
     private EmpleadoEncargado(String nombre, String cargo , int dni , Persona persona) {
         super(nombre);
-        this.nombre = nombre;
     }
+
     public EmpleadoEncargado(String nombre, int dni) {
         super(nombre);
         this.dni = dni;
