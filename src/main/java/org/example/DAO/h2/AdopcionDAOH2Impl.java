@@ -24,28 +24,24 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     private static final String PASSWORD = "";
     private static final String TABLE_NAME = "EmpleadosEncargado";
 
-    public AdopcionDAOH2Impl(AdopcionDAO adopcionDAO, EmpleadoEncargadoDAO empleadoEncargadoDAO, MascotaDAO mascotaDAO) {
+    public AdopcionDAOH2Impl(AdoptanteDAO adoptanteDAO, EmpleadoEncargadoDAO empleadoEncargadoDAO, MascotaDAO mascotaDAO) {
         this.adoptanteDAO = adoptanteDAO;
         this.mascotaDAO = mascotaDAO;
         this.empleadoEncargadoDAO = empleadoEncargadoDAO;
-
     }
 
     @Override
     public boolean guardarAdopcion(Adopcion adopcion) {
+        String sql ="INSERT INTO adopcion (adoptante_id, mascota_id, empleado_id) VALUES (?, ?, ?)";
 
-        String sql ="INSERT INTO adopcion (adoptante_id, mascota_id, empleado_id) VALUES (?, ?, ?";
-
-        try {
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, adopcion.getAdoptante().getDni());
             preparedStatement.setInt(2, adopcion.getMascota().getId());
             preparedStatement.setInt(3, adopcion.getEmpleadoEncargado().getDni());
 
             return preparedStatement.executeUpdate() > 0;
-
-        }catch (Exception e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -55,57 +51,42 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     @Override
     public List<Adopcion> obtenerAdopciones() {
         List<Adopcion> adopciones = new ArrayList<>();
-        Adopcion adopcion = null;
-        Adoptante adoptante = null;
-        Mascota mascota = null;
-        EmpleadoEncargado empleado = null;
+        String sql ="SELECT * FROM adopcion";
 
-            try{
-                Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                Statement statement = connection.createStatement();
-                String sql ="SELECT * FROM adopcion";
-                ResultSet resultSet = statement.executeQuery(sql);
-                while(resultSet.next()){
-                    mascota = this.mascotaDAO.obtenerMascotaPorDNI(resultSet.getInt("mascota_id"));
-                    empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_dni"));
-                    adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
-                    adopcion = new Adopcion(mascota, empleado, adoptante);
-                    adopciones.add(adopcion);
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(sql)) {
+            while(resultSet.next()){
+                Mascota mascota = this.mascotaDAO.obtenerMascotaPorDNI(resultSet.getInt("mascota_id"));
+                EmpleadoEncargado empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_id"));
+                Adoptante adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
+                if (mascota != null && empleado != null && adoptante != null) {
+                    adopciones.add(new Adopcion(mascota, empleado, adoptante));
                 }
-                resultSet.close();
-                statement.close();
-                connection.close();
-
-            } catch (Exception e) {
-                throw new RuntimeException(e);
             }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
         return adopciones;
     }
 
     @Override
     public Adopcion obtenerAdopcionPorId(int id) {
-
-        String sql = "SELECT * FROM" + TABLE_NAME + " WHERE adoptanteId = ?";
-        Adopcion adopcion = null;
-        Adoptante adoptante = null;
-        Mascota mascota = null;
-        EmpleadoEncargado empleado = null;
-                try{
-                    Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                    PreparedStatement preparedStatement = connection.prepareStatement(sql);
-                    preparedStatement.setInt(1, id);
-                    ResultSet resultSet = preparedStatement.executeQuery();
-                    if(resultSet.next()){
-
-                        mascota = this.mascotaDAO.obtenerMascotaPorDNI(resultSet.getInt("mascota_id"));
-                        empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_dni"));
-                        adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
-                        adopcion = new Adopcion(mascota, empleado, adoptante);
+        String sql = "SELECT * FROM adopcion WHERE id = ?";
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, id);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if(resultSet.next()){
+                    Mascota mascota = this.mascotaDAO.obtenerMascotaPorDNI(resultSet.getInt("mascota_id"));
+                    EmpleadoEncargado empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_id"));
+                    Adoptante adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
+                    return new Adopcion(mascota, empleado, adoptante);
+                }
             }
-
         } catch (SQLException e){
             e.printStackTrace();
         }
-        return adopcion;
+        return null;
     }
 }

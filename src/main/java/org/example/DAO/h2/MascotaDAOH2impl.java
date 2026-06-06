@@ -16,35 +16,21 @@ public class MascotaDAOH2impl implements MascotaDAO {
     private static final String TABLE_NAME = "Mascota";
 
 
-    public void MascotaDAOH2Impl() {
-        try{
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            Statement statement = connection.createStatement();
-            String createTableQuery = "CREATE TABLE IF NOT EXIST" + TABLE_NAME + "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                    "name VARCHAR(50) NOT NULL, fechaNacimiento DATE, peso DOUBLE NOT NULL)";
-            statement.executeUpdate(createTableQuery);
-            statement.close();
-            connection.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public MascotaDAOH2impl() {
     }
 
 
     @Override
     public Mascota guardarMascota(Mascota mascota) {
-        try{
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            String insertQuery = "INSERT INTO " + TABLE_NAME + " (name, fechaNacimiento, peso) VALUES (?, ? ,?)";
-            PreparedStatement ps = connection.prepareStatement(insertQuery);
+        String insertQuery = "INSERT INTO " + TABLE_NAME + " (name, fechaNacimiento, peso, tipoMascota) VALUES (?, ?, ?, ?)";
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement ps = connection.prepareStatement(insertQuery)) {
 
             ps.setString(1, mascota.getNombre());
-            ps.setDate(2, (Date) mascota.getFechaNacimiento());
+            ps.setDate(2, new java.sql.Date(mascota.getFechaNacimiento().getTime()));
             ps.setDouble(3, mascota.getPeso());
+            ps.setString(4, (mascota instanceof Gato) ? "Gato" : "Perro");
             ps.executeUpdate();
-            ps.close();
-            connection.close();
-
         } catch (SQLException e){
             e.printStackTrace();
         }
@@ -55,28 +41,23 @@ public class MascotaDAOH2impl implements MascotaDAO {
     @Override
     public List<Mascota> obtenerMascotas() {
         List<Mascota> mascotas = new ArrayList<>();
+        String selectQuery = "SELECT * FROM " + TABLE_NAME;
 
-        try {
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            Statement st = connection.createStatement();
-            String selectQuery = "SELECT * FROM " + TABLE_NAME;
-            ResultSet rs = st.executeQuery(selectQuery);
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             Statement st = connection.createStatement();
+             ResultSet rs = st.executeQuery(selectQuery)) {
             while (rs.next()) {
-                String nombre = rs.getString("nombre");
+                String nombre = rs.getString("name");
                 Date fechaNacimiento = rs.getDate("fechaNacimiento");
                 double peso = rs.getDouble("peso");
                 String tipoMascota = rs.getString("tipoMascota");
 
-               if(tipoMascota.equals("Gato")){
+               if("Gato".equals(tipoMascota)){
                    mascotas.add(new Gato(nombre, fechaNacimiento, peso));
-               } else if (tipoMascota.equals("Perro")) {
+               } else if ("Perro".equals(tipoMascota)) {
                    mascotas.add(new Perro(nombre, fechaNacimiento, peso));
                }
-               rs.close();
-               st.close();
-               connection.close();
             }
-
         } catch (SQLException e){
             e.printStackTrace();
         }
@@ -86,16 +67,12 @@ public class MascotaDAOH2impl implements MascotaDAO {
     @Override
     public void actualizarMascota(Mascota mascota, int id) {
         String sql = "UPDATE " + TABLE_NAME + " SET name = ?, peso = ? WHERE id = ?";
-        try{
-            Connection connection = DriverManager.getConnection(URL,USER,PASSWORD);
-            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, mascota.getNombre());
             preparedStatement.setDouble(2, mascota.getPeso());
             preparedStatement.setInt(3, id);
             preparedStatement.executeUpdate();
-            preparedStatement.close();
-            connection.close();
-
         } catch (SQLException e){
             e.printStackTrace();
         }
@@ -103,29 +80,40 @@ public class MascotaDAOH2impl implements MascotaDAO {
 
     @Override
     public Mascota obtenerMascotaPorDNI(int id) {
-       /* String sql = "SELECT * FROM " + TABLE_NAME + " WHERE id = ?";
-        try {
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            PreparedStatement ps = connection.prepareStatement(sql);
+        String sql = "SELECT * FROM " + TABLE_NAME + " WHERE id = ?";
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ResultSet rs = ps.executeQuery();
-            if(rs.next()){
-                String nombre = rs.getString("nombre");
-                String fechaNacimiento = rs.getDate("fechaNacimiento");
-                int peso = rs.getInt("peso");
-            }
-            rs.close();
-            ps.close();
-            connection.close();
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String nombre = rs.getString("name");
+                    Date fechaNacimiento = rs.getDate("fechaNacimiento");
+                    double peso = rs.getDouble("peso");
+                    String tipoMascota = rs.getString("tipoMascota");
 
+                    if ("Gato".equals(tipoMascota)) {
+                        return new Gato(nombre, fechaNacimiento, peso);
+                    } else if ("Perro".equals(tipoMascota)) {
+                        return new Perro(nombre, fechaNacimiento, peso);
+                    }
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
-        }*/
+        }
         return null;
     }
+
     @Override
     public void borrarMascota(int id) {
-
+        String sql = "DELETE FROM " + TABLE_NAME + " WHERE id = ?";
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, id);
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
 
