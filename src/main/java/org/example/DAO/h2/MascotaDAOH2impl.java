@@ -31,8 +31,8 @@ public class MascotaDAOH2impl implements MascotaDAO {
             ps.setDouble(3, mascota.getPeso());
             ps.setString(4, (mascota instanceof Gato) ? "Gato" : "Perro");
             ps.executeUpdate();
-        } catch (SQLException e){
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
         }
         return mascota;
 
@@ -58,8 +58,8 @@ public class MascotaDAOH2impl implements MascotaDAO {
                    mascotas.add(new Perro(nombre, fechaNacimiento, peso));
                }
             }
-        } catch (SQLException e){
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
         }
         return mascotas;
     }
@@ -73,8 +73,8 @@ public class MascotaDAOH2impl implements MascotaDAO {
             preparedStatement.setDouble(2, mascota.getPeso());
             preparedStatement.setInt(3, id);
             preparedStatement.executeUpdate();
-        } catch (SQLException e){
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
         }
     }
 
@@ -99,7 +99,7 @@ public class MascotaDAOH2impl implements MascotaDAO {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
         }
         return null;
     }
@@ -112,7 +112,7 @@ public class MascotaDAOH2impl implements MascotaDAO {
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
         }
     }
 

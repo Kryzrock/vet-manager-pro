@@ -1,11 +1,19 @@
 package org.example.controller;
 
+import org.example.DAO.h2.AdopcionDAOH2Impl;
+import org.example.DAO.h2.AdoptanteDAOH2Impl;
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
+import org.example.DAO.h2.MascotaDAOH2impl;
+import org.example.DAO.interfaces.AdopcionDAO;
+import org.example.DAO.interfaces.AdoptanteDAO;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
+import org.example.DAO.interfaces.MascotaDAO;
 import org.example.controller.interfaces.HomeController;
 import org.example.controller.interfaces.LoginController;
 import org.example.models.EmpleadoEncargado;
 import org.example.models.UserLogeado;
+import org.example.service.AdopcionServiceImpl;
+import org.example.service.interfaces.AdopcionService;
 import org.example.ui.HomeView;
 import org.example.ui.LoginView;
 import org.example.ui.RegisterView;
@@ -37,7 +45,14 @@ public class LoginControllerImpl implements LoginController {
             loginView.cerrar();
 
             HomeView menu = new HomeView();
-            new HomeControllerImpl(menu);
+            
+            // Inicialización de DAOs y Servicios para Adopción
+            AdoptanteDAO adoptanteDAO = new AdoptanteDAOH2Impl();
+            MascotaDAO mascotaDAO = new MascotaDAOH2impl();
+            AdopcionDAO adopcionDAO = new AdopcionDAOH2Impl(adoptanteDAO, empleadoDAO, mascotaDAO);
+            AdopcionService adopcionService = new AdopcionServiceImpl(adopcionDAO, adoptanteDAO, mascotaDAO);
+
+            new HomeControllerImpl(menu, adopcionService);
             menu.setVisible(true);
         } else {
             JOptionPane.showMessageDialog(loginView, "Credenciales inválidas o usuario no encontrado.");

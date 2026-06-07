@@ -29,7 +29,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
             preparedStatement.setInt(4, adoptante.getDni());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en AdoptanteDAO", e);
         }
         return adoptante;
     }
@@ -51,7 +51,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
                 adoptantes.add(adoptante);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en AdoptanteDAO", e);
         }
         return adoptantes;
     }
@@ -72,7 +72,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en AdoptanteDAO", e);
         }
         return null;
     }

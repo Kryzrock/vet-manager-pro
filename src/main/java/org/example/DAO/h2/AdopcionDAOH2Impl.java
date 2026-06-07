@@ -22,7 +22,6 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     private static final String URL = "jdbc:h2:./data/test";
     private static final String USER = "sa";
     private static final String PASSWORD = "";
-    private static final String TABLE_NAME = "EmpleadosEncargado";
 
     public AdopcionDAOH2Impl(AdoptanteDAO adoptanteDAO, EmpleadoEncargadoDAO empleadoEncargadoDAO, MascotaDAO mascotaDAO) {
         this.adoptanteDAO = adoptanteDAO;
@@ -42,7 +41,7 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
 
             return preparedStatement.executeUpdate() > 0;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en AdopcionDAO", e);
         }
 
         return false;
@@ -65,7 +64,7 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en AdopcionDAO", e);
         }
         return adopciones;
     }
@@ -88,5 +87,22 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
             e.printStackTrace();
         }
         return null;
+    }
+
+    @Override
+    public boolean estaMascotaAdoptada(int mascotaId) {
+        String sql = "SELECT COUNT(*) FROM adopcion WHERE mascota_id = ?";
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, mascotaId);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt(1) > 0;
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al acceder a la base de datos en AdopcionDAO", e);
+        }
+        return false;
     }
 }

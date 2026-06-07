@@ -28,7 +28,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
             preparedStatement.setString(4, empleadoEncargado.getPassword());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en EmpleadoDAO", e);
         }
         return empleadoEncargado;
     }
@@ -50,7 +50,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
                 empleadoEncargados.add(empleadoEncargado);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en EmpleadoDAO", e);
         }
         return empleadoEncargados;
     }
@@ -92,7 +92,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en EmpleadoDAO", e);
         }
         return null;
     }
@@ -142,7 +142,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error al acceder a la base de datos en EmpleadoDAO", e);
         }
         return null;
     }
