@@ -1,17 +1,20 @@
 package org.example.models;
 
 public class UserLogeado {
-    private static UserLogeado instance;
+    private static volatile UserLogeado instance;
     private EmpleadoEncargado empleadoEncargado;
 
     private UserLogeado(){}
 
     public static UserLogeado getInstance(){
         if(instance == null){
-            instance = new UserLogeado();
+            synchronized (UserLogeado.class) {
+                if (instance == null) {
+                    instance = new UserLogeado();
+                }
+            }
         }
-        return null;
-        //return instance;
+        return instance;
     }
 
     public EmpleadoEncargado getEmpleadoEncargado() {
