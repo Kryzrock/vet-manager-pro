@@ -2,7 +2,6 @@ package org.example.service;
 
 import org.example.DAO.interfaces.AdopcionDAO;
 import org.example.DAO.interfaces.AdoptanteDAO;
-import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.DAO.interfaces.MascotaDAO;
 import org.example.models.Adopcion;
 import org.example.service.interfaces.AdopcionService;

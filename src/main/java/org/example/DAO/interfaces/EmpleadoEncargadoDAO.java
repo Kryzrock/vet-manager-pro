@@ -1,7 +1,6 @@
 package org.example.DAO.interfaces;
 
 import org.example.models.EmpleadoEncargado;
-import org.example.models.Persona;
 
 import java.util.List;
 

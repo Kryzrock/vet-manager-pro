@@ -1,7 +1,6 @@
 package org.example.DAO.interfaces;
 
 import org.example.models.Adopcion;
-import org.example.models.Mascotas.Mascota;
 
 import java.util.List;
 

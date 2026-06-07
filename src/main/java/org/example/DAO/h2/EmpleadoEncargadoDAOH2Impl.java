@@ -2,16 +2,12 @@ package org.example.DAO.h2;
 
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.models.EmpleadoEncargado;
-import org.example.models.Persona;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
-    private static final String URL = "jdbc:h2:./data/test";
-    private static final String USER = "sa";
-    private static final String PASSWORD = "";
     private static final String TABLE_NAME = "EmpleadosEncargado";
 
     public EmpleadoEncargadoDAOH2Impl() {
@@ -20,11 +16,11 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     @Override
     public EmpleadoEncargado guardarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado) {
         String sql = "INSERT INTO " + TABLE_NAME + "(nombre, dni, username, password) VALUES (?, ?, ?, ?)";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, empleadoEncargado.getNombre());
             preparedStatement.setInt(2, empleadoEncargado.getDni());
-            preparedStatement.setString(3, empleadoEncargado.getNombre()); // Usando nombre como username por defecto si no hay getter claro
+            preparedStatement.setString(3, empleadoEncargado.getUsername());
             preparedStatement.setString(4, empleadoEncargado.getPassword());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -38,7 +34,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
         List<EmpleadoEncargado> empleadoEncargados = new ArrayList<>();
         String sql = "SELECT * FROM " + TABLE_NAME;
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(sql)) {
             while (resultSet.next()) {
@@ -58,7 +54,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     @Override
     public EmpleadoEncargado buscarEmpleadoEncargadoPorNombre(String usernameSearch) {
         String  sql = "SELECT * FROM " + TABLE_NAME + " WHERE username = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, usernameSearch);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -79,7 +75,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     @Override
     public EmpleadoEncargado obtenerEmpleadoEncargadoPorDNI( int dni) {
         String sql = "SELECT * FROM " + TABLE_NAME + " WHERE dni = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, dni);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -100,10 +96,10 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     @Override
     public void actualizarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado, int dni) {
         String sql = "UPDATE " + TABLE_NAME + " SET nombre = ?, username = ?, password = ? WHERE dni = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, empleadoEncargado.getNombre());
-            preparedStatement.setString(2, empleadoEncargado.getNombre()); // Asumiendo nombre como username
+            preparedStatement.setString(2, empleadoEncargado.getUsername());
             preparedStatement.setString(3, empleadoEncargado.getPassword());
             preparedStatement.setInt(4, dni);
             preparedStatement.executeUpdate();
@@ -116,7 +112,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     @Override
     public void borrarEmpleadoEncargado(int dni) {
         String sql = "DELETE FROM " + TABLE_NAME + " WHERE dni = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, dni);
             preparedStatement.executeUpdate();
@@ -128,7 +124,7 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     @Override
     public EmpleadoEncargado autenticar(String username, String password) {
         String sql = "SELECT * FROM " + TABLE_NAME + " WHERE username = ? AND password = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, username);
             preparedStatement.setString(2, password);

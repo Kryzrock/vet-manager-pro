@@ -1,7 +1,5 @@
 package org.example.models;
 
-import java.util.Date;
-
 public class Adoptante extends Persona{
     private int edad;
     private String direccion;

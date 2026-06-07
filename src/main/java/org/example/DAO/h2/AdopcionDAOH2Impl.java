@@ -19,10 +19,6 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     private MascotaDAO mascotaDAO;
     private EmpleadoEncargadoDAO empleadoEncargadoDAO;
 
-    private static final String URL = "jdbc:h2:./data/test";
-    private static final String USER = "sa";
-    private static final String PASSWORD = "";
-
     public AdopcionDAOH2Impl(AdoptanteDAO adoptanteDAO, EmpleadoEncargadoDAO empleadoEncargadoDAO, MascotaDAO mascotaDAO) {
         this.adoptanteDAO = adoptanteDAO;
         this.mascotaDAO = mascotaDAO;
@@ -33,7 +29,7 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     public boolean guardarAdopcion(Adopcion adopcion) {
         String sql ="INSERT INTO adopcion (adoptante_id, mascota_id, empleado_id) VALUES (?, ?, ?)";
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, adopcion.getAdoptante().getDni());
             preparedStatement.setInt(2, adopcion.getMascota().getId());
@@ -43,8 +39,6 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
         } catch (SQLException e) {
             throw new RuntimeException("Error al acceder a la base de datos en AdopcionDAO", e);
         }
-
-        return false;
     }
 
     @Override
@@ -52,7 +46,7 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
         List<Adopcion> adopciones = new ArrayList<>();
         String sql ="SELECT * FROM adopcion";
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(sql)) {
             while(resultSet.next()){
@@ -72,7 +66,7 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     @Override
     public Adopcion obtenerAdopcionPorId(int id) {
         String sql = "SELECT * FROM adopcion WHERE id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, id);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -92,7 +86,7 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
     @Override
     public boolean estaMascotaAdoptada(int mascotaId) {
         String sql = "SELECT COUNT(*) FROM adopcion WHERE mascota_id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, mascotaId);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {

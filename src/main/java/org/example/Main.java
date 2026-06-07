@@ -3,7 +3,6 @@ package org.example;
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.controller.LoginControllerImpl;
-import org.example.controller.interfaces.LoginController;
 import org.example.ui.LoginView;
 
 import javax.swing.*;
@@ -19,7 +18,7 @@ public class Main {
 
             // Inicialización de Vistas y Controladores
             LoginView loginView = new LoginView();
-            LoginController loginController = new LoginControllerImpl(loginView, empleadoDAO);
+            new LoginControllerImpl(loginView, empleadoDAO);
 
             loginView.setVisible(true);
         });

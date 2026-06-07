@@ -15,20 +15,20 @@ public class DatabaseInitializer {
 
     public static void initialize() {
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement statement = connection.createStatement()) {
-            
-            InputStream inputStream = DatabaseInitializer.class.getClassLoader().getResourceAsStream("schema.sql");
+             Statement statement = connection.createStatement();
+             InputStream inputStream = DatabaseInitializer.class.getClassLoader().getResourceAsStream("schema.sql")) {
+
             if (inputStream == null) {
                 System.err.println("No se pudo encontrar el archivo schema.sql");
                 return;
             }
 
-            String sql = new BufferedReader(new InputStreamReader(inputStream))
-                    .lines().collect(Collectors.joining("\n"));
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+                String sql = reader.lines().collect(Collectors.joining("\n"));
+                statement.execute(sql);
+                System.out.println("Base de datos inicializada correctamente.");
+            }
 
-            statement.execute(sql);
-            System.out.println("Base de datos inicializada correctamente.");
-            
         } catch (Exception e) {
             e.printStackTrace();
         }

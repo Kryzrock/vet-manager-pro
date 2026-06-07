@@ -38,7 +38,7 @@ public class LoginView extends JFrame {
     }
 
     public String getUsername() { return username.getText(); }
-    public String getPassword() { return password.getText(); }
+    public String getPassword() { return new String(password.getPassword()); }
 
 
     public void cerrar() {

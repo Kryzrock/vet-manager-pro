@@ -9,9 +9,6 @@ import java.util.List;
 
 public class AdoptanteDAOH2Impl implements AdoptanteDAO {
 
-    private static final String URL = "jdbc:h2:./data/test";
-    private static final String USER = "sa";
-    private static final String PASSWORD = "";
     private static final String TABLE_NAME = "adoptante";
 
     public AdoptanteDAOH2Impl() {
@@ -21,7 +18,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
     @Override
     public Adoptante guardarAdoptante(Adoptante adoptante) {
         String sql = "INSERT INTO " + TABLE_NAME + " (name, age, direccion, dni) VALUES (?, ?, ?, ?)";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, adoptante.getNombre());
             preparedStatement.setInt(2, adoptante.getEdad());
@@ -39,7 +36,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
         List<Adoptante> adoptantes = new ArrayList<>();
         String sql = "SELECT * FROM " + TABLE_NAME;
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(sql)) {
             while (resultSet.next()) {
@@ -59,7 +56,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
     @Override
     public Adoptante obtenerAdoptantePorDNI(int dni) {
         String sql = "SELECT * FROM " + TABLE_NAME + " WHERE dni = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, dni);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -80,7 +77,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
     @Override
     public void actualizarAdoptante(Adoptante adoptante, int dni) {
         String sql = "UPDATE " + TABLE_NAME + " SET name=?, age=?, direccion=?, dni=? WHERE dni=?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, adoptante.getNombre());
             preparedStatement.setInt(2, adoptante.getEdad());
@@ -96,7 +93,7 @@ public class AdoptanteDAOH2Impl implements AdoptanteDAO {
     @Override
     public void borrarAdoptante(int dni) {
         String sql = "DELETE FROM " + TABLE_NAME + " WHERE dni = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, dni);
             preparedStatement.executeUpdate();

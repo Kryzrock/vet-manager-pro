@@ -2,13 +2,11 @@ package org.example.controller;
 
 import org.example.DAO.h2.AdopcionDAOH2Impl;
 import org.example.DAO.h2.AdoptanteDAOH2Impl;
-import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.h2.MascotaDAOH2impl;
 import org.example.DAO.interfaces.AdopcionDAO;
 import org.example.DAO.interfaces.AdoptanteDAO;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.DAO.interfaces.MascotaDAO;
-import org.example.controller.interfaces.HomeController;
 import org.example.controller.interfaces.LoginController;
 import org.example.models.EmpleadoEncargado;
 import org.example.models.UserLogeado;
@@ -63,8 +61,7 @@ public class LoginControllerImpl implements LoginController {
     @Override
     public void abrirRegistro() {
         RegisterView registerView = new RegisterView();
-        // Nota: Se asume que RegisterControllerImpl también se refactorizará para usar el DAO
-        new RegisterControllerImpl(registerView, null); 
+        new RegisterControllerImpl(registerView, empleadoDAO); 
         registerView.setVisible(true);
     }
 }

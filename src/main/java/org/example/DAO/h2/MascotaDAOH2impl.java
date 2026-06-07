@@ -10,9 +10,6 @@ import java.util.ArrayList;
 
 public class MascotaDAOH2impl implements MascotaDAO {
 
-    private static final String URL = "jdbc:h2:./data/test";
-    private static final String USER = "sa";
-    private static final String PASSWORD = "";
     private static final String TABLE_NAME = "Mascota";
 
 
@@ -23,7 +20,7 @@ public class MascotaDAOH2impl implements MascotaDAO {
     @Override
     public Mascota guardarMascota(Mascota mascota) {
         String insertQuery = "INSERT INTO " + TABLE_NAME + " (name, fechaNacimiento, peso, tipoMascota) VALUES (?, ?, ?, ?)";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement ps = connection.prepareStatement(insertQuery)) {
 
             ps.setString(1, mascota.getNombre());
@@ -43,9 +40,9 @@ public class MascotaDAOH2impl implements MascotaDAO {
         List<Mascota> mascotas = new ArrayList<>();
         String selectQuery = "SELECT * FROM " + TABLE_NAME;
 
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement st = connection.createStatement();
-             ResultSet rs = st.executeQuery(selectQuery)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             Statement statement = connection.createStatement();
+             ResultSet rs = statement.executeQuery(selectQuery)) {
             while (rs.next()) {
                 String nombre = rs.getString("name");
                 Date fechaNacimiento = rs.getDate("fechaNacimiento");
@@ -67,7 +64,7 @@ public class MascotaDAOH2impl implements MascotaDAO {
     @Override
     public void actualizarMascota(Mascota mascota, int id) {
         String sql = "UPDATE " + TABLE_NAME + " SET name = ?, peso = ? WHERE id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, mascota.getNombre());
             preparedStatement.setDouble(2, mascota.getPeso());
@@ -81,7 +78,7 @@ public class MascotaDAOH2impl implements MascotaDAO {
     @Override
     public Mascota obtenerMascotaPorDNI(int id) {
         String sql = "SELECT * FROM " + TABLE_NAME + " WHERE id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -107,7 +104,7 @@ public class MascotaDAOH2impl implements MascotaDAO {
     @Override
     public void borrarMascota(int id) {
         String sql = "DELETE FROM " + TABLE_NAME + " WHERE id = ?";
-        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
@@ -115,6 +112,4 @@ public class MascotaDAOH2impl implements MascotaDAO {
             throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
         }
     }
-
-
 }
