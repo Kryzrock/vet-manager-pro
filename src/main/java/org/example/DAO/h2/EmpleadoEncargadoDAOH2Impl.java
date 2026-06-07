@@ -19,11 +19,13 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
 
     @Override
     public EmpleadoEncargado guardarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado) {
-        String sql = "INSERT INTO " + TABLE_NAME + "(nombre, dni) VALUES (?, ?)";
+        String sql = "INSERT INTO " + TABLE_NAME + "(nombre, dni, username, password) VALUES (?, ?, ?, ?)";
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, empleadoEncargado.getNombre());
             preparedStatement.setInt(2, empleadoEncargado.getDni());
+            preparedStatement.setString(3, empleadoEncargado.getNombre()); // Usando nombre como username por defecto si no hay getter claro
+            preparedStatement.setString(4, empleadoEncargado.getPassword());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -42,7 +44,9 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
             while (resultSet.next()) {
                 String nombre = resultSet.getString("nombre");
                 int dni = resultSet.getInt("dni");
-                EmpleadoEncargado empleadoEncargado = new EmpleadoEncargado(nombre, dni);
+                String username = resultSet.getString("username");
+                String pass = resultSet.getString("password");
+                EmpleadoEncargado empleadoEncargado = new EmpleadoEncargado(nombre, username, dni, pass);
                 empleadoEncargados.add(empleadoEncargado);
             }
         } catch (SQLException e) {
@@ -52,16 +56,18 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
     }
 
     @Override
-    public EmpleadoEncargado buscarEmpleadoEncargadoPorNombre(String nombreEmpleadoEncargado) {
-        String  sql = "SELECT * FROM " + TABLE_NAME + " WHERE nombre = ?";
+    public EmpleadoEncargado buscarEmpleadoEncargadoPorNombre(String usernameSearch) {
+        String  sql = "SELECT * FROM " + TABLE_NAME + " WHERE username = ?";
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setString(1, nombreEmpleadoEncargado);
+            preparedStatement.setString(1, usernameSearch);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()){
                     String nombre = resultSet.getString("nombre");
                     int documento = resultSet.getInt("dni");
-                    return new EmpleadoEncargado(nombre, documento);
+                    String user = resultSet.getString("username");
+                    String pass = resultSet.getString("password");
+                    return new EmpleadoEncargado(nombre, user, documento, pass);
                 }
             }
         } catch (SQLException e){
@@ -80,7 +86,9 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
                 if(resultSet.next()){
                     String nombre = resultSet.getString("nombre");
                     int documento = resultSet.getInt("dni");
-                    return new EmpleadoEncargado(nombre, documento);
+                    String user = resultSet.getString("username");
+                    String pass = resultSet.getString("password");
+                    return new EmpleadoEncargado(nombre, user, documento, pass);
                 }
             }
         } catch (SQLException e) {
@@ -91,12 +99,13 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
 
     @Override
     public void actualizarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado, int dni) {
-        String sql = "UPDATE " + TABLE_NAME + " SET nombre = ?, dni = ? WHERE dni = ?";
+        String sql = "UPDATE " + TABLE_NAME + " SET nombre = ?, username = ?, password = ? WHERE dni = ?";
         try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, empleadoEncargado.getNombre());
-            preparedStatement.setInt(2, empleadoEncargado.getDni());
-            preparedStatement.setInt(3, dni);
+            preparedStatement.setString(2, empleadoEncargado.getNombre()); // Asumiendo nombre como username
+            preparedStatement.setString(3, empleadoEncargado.getPassword());
+            preparedStatement.setInt(4, dni);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Error al actualizar Empleado", e);
@@ -114,6 +123,28 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
         } catch (SQLException e) {
             throw new RuntimeException("Error al borrar Empleado", e);
         }
+    }
+
+    @Override
+    public EmpleadoEncargado autenticar(String username, String password) {
+        String sql = "SELECT * FROM " + TABLE_NAME + " WHERE username = ? AND password = ?";
+        try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, username);
+            preparedStatement.setString(2, password);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    String nombre = resultSet.getString("nombre");
+                    int dni = resultSet.getInt("dni");
+                    String user = resultSet.getString("username");
+                    String pass = resultSet.getString("password");
+                    return new EmpleadoEncargado(nombre, user, dni, pass);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
 }

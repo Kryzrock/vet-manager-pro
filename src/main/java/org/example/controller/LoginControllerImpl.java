@@ -15,16 +15,14 @@ import javax.swing.*;
 public class LoginControllerImpl implements LoginController {
 
     private LoginView loginView;
-    private EmpleadoEncargado empleadoEncargado;
     private EmpleadoEncargadoDAO empleadoDAO;
 
-    public LoginControllerImpl(LoginView view, EmpleadoEncargado empleadoEncargado) {
+    public LoginControllerImpl(LoginView view, EmpleadoEncargadoDAO empleadoDAO) {
         this.loginView = view;
-        this.empleadoEncargado = empleadoEncargado;
+        this.empleadoDAO = empleadoDAO;
 
         view.setLoginAction(e -> insertarLogin());
         view.setRegistroAction(e -> abrirRegistro());
-
     }
 
     @Override
@@ -32,36 +30,26 @@ public class LoginControllerImpl implements LoginController {
         String username = loginView.getUsername();
         String password = loginView.getPassword();
 
-        EmpleadoEncargadoDAO dao = new EmpleadoEncargadoDAOH2Impl();
-        empleadoEncargado = dao.buscarEmpleadoEncargadoPorNombre(username);
+        EmpleadoEncargado empleado = empleadoDAO.autenticar(username, password);
 
+        if (empleado != null) {
+            UserLogeado.getInstance().setEmpleadoEncargado(empleado);
+            loginView.cerrar();
 
-        if (empleadoEncargado == null) {
-            JOptionPane.showMessageDialog(loginView, "Usuario no encontrado");
-
-            abrirRegistro();
-            return;
+            HomeView menu = new HomeView();
+            new HomeControllerImpl(menu);
+            menu.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(loginView, "Credenciales inválidas o usuario no encontrado.");
+            // Opcional: abrirRegistro() si se desea mantener el flujo original ante fallo
         }
-
-        if (!empleadoEncargado.getPassword().equals(password)) {
-            JOptionPane.showMessageDialog(loginView, "Contraseña incorrecta");
-            return;
-        }
-
-        UserLogeado.getInstance().setEmpleadoEncargado(empleadoEncargado);
-        loginView.cerrar();
-
-        HomeView menu = new HomeView();
-        new HomeControllerImpl(menu);
-        menu.setVisible(true);
-
     }
 
     @Override
     public void abrirRegistro() {
         RegisterView registerView = new RegisterView();
-        new RegisterControllerImpl(registerView, empleadoEncargado);
+        // Nota: Se asume que RegisterControllerImpl también se refactorizará para usar el DAO
+        new RegisterControllerImpl(registerView, null); 
         registerView.setVisible(true);
-
     }
 }

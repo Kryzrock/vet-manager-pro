@@ -18,4 +18,6 @@ public interface EmpleadoEncargadoDAO {
     public void actualizarEmpleadoEncargado(EmpleadoEncargado empleadoEncargado, int dni );
 
     public void borrarEmpleadoEncargado(int dni) ;
+
+    public EmpleadoEncargado autenticar(String username, String password);
 }
