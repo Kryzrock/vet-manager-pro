@@ -54,7 +54,9 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
                 EmpleadoEncargado empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_id"));
                 Adoptante adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
                 if (mascota != null && empleado != null && adoptante != null) {
-                    adopciones.add(new Adopcion(mascota, empleado, adoptante));
+                    Adopcion adopcion = new Adopcion(mascota, empleado, adoptante);
+                    adopcion.setId(resultSet.getInt("id"));
+                    adopciones.add(adopcion);
                 }
             }
         } catch (SQLException e) {
@@ -74,7 +76,9 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
                     Mascota mascota = this.mascotaDAO.obtenerMascotaPorDNI(resultSet.getInt("mascota_id"));
                     EmpleadoEncargado empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_id"));
                     Adoptante adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
-                    return new Adopcion(mascota, empleado, adoptante);
+                    Adopcion adopcion = new Adopcion(mascota, empleado, adoptante);
+                    adopcion.setId(resultSet.getInt("id"));
+                    return adopcion;
                 }
             }
         } catch (SQLException e){

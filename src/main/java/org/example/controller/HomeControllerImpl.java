@@ -7,6 +7,8 @@ import org.example.ui.HomeView;
 
 import javax.swing.*;
 
+import java.io.File;
+
 public class HomeControllerImpl implements HomeController {
     private HomeView view;
     private AdopcionService adopcionService;
@@ -15,8 +17,32 @@ public class HomeControllerImpl implements HomeController {
         this.view = view;
         this.adopcionService = adopcionService;
 
-      /*  view.setRegistrarAdopcionAction(e -> abrirAdopcion());
-        view.setSalirAction(e -> cerrarAdopcion());*/
+        // Configurar navegación
+        this.view.setMascotasAction(e -> this.view.showPanel("Mascotas"));
+        this.view.setAdoptantesAction(e -> this.view.showPanel("Adoptantes"));
+        this.view.setAdopcionesAction(e -> this.view.showPanel("Adopciones"));
+        this.view.setEmpleadosAction(e -> this.view.showPanel("Empleados"));
+
+        // Configurar acciones de botones
+        this.view.setGenerarReporteAction(e -> generarReporte());
+    }
+
+    private void generarReporte() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Guardar Reporte de Adopciones");
+        fileChooser.setSelectedFile(new File("reporte_adopciones.csv"));
+
+        int userSelection = fileChooser.showSaveDialog(view);
+
+        if (userSelection == JFileChooser.APPROVE_OPTION) {
+            File fileToSave = fileChooser.getSelectedFile();
+            try {
+                adopcionService.exportarReporteAdopciones(fileToSave);
+                JOptionPane.showMessageDialog(view, "Reporte exportado con éxito.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(view, "Error al exportar: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 
     public void registrarNuevaAdopcion(Adopcion adopcion) {

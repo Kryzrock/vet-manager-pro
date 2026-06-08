@@ -6,6 +6,9 @@ import org.example.DAO.interfaces.MascotaDAO;
 import org.example.models.Adopcion;
 import org.example.service.interfaces.AdopcionService;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.util.List;
 
 public class AdopcionServiceImpl implements AdopcionService {
@@ -66,5 +69,30 @@ public class AdopcionServiceImpl implements AdopcionService {
     @Override
     public Adopcion buscarAdopcionPorId(int id) {
         return adopcionDAO.obtenerAdopcionPorId(id);
+    }
+
+    @Override
+    public void exportarReporteAdopciones(File archivo) throws Exception {
+        List<Adopcion> adopciones = adopcionDAO.obtenerAdopciones();
+        
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(archivo))) {
+            // Cabecera del CSV
+            writer.write("ID Adopcion,Fecha,Mascota,Adoptante,Empleado");
+            writer.newLine();
+            
+            for (Adopcion a : adopciones) {
+                String linea = String.format("%d,%s,%s,%s,%s",
+                        a.getId(),
+                        a.getFechaAdopcion().toString(),
+                        a.getMascota().getNombre(),
+                        a.getAdoptante().getNombre(),
+                        a.getEmpleadoEncargado().getNombre()
+                );
+                writer.write(linea);
+                writer.newLine();
+            }
+        } catch (Exception e) {
+            throw new Exception("Error al exportar el archivo CSV: " + e.getMessage());
+        }
     }
 }
