@@ -1,6 +1,6 @@
 package org.example;
 
-import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.controller.LoginControllerImpl;
@@ -10,8 +10,8 @@ import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        // Configuración de FlatLaf para una interfaz moderna
-        FlatLightLaf.setup();
+        // Configuración de FlatLaf para una interfaz SaaS moderna
+        FlatMacLightLaf.setup();
 
         // Inicialización de la base de datos (centralizada)
         org.example.DAO.h2.DatabaseInitializer.initialize();
