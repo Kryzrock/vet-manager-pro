@@ -12,27 +12,32 @@ public class MascotaDAOH2impl implements MascotaDAO {
 
     private static final String TABLE_NAME = "Mascota";
 
-
     public MascotaDAOH2impl() {
     }
 
-
     @Override
     public Mascota guardarMascota(Mascota mascota) {
-        String insertQuery = "INSERT INTO " + TABLE_NAME + " (name, fechaNacimiento, peso, tipoMascota) VALUES (?, ?, ?, ?)";
+        String insertQuery = "INSERT INTO " + TABLE_NAME + " (name, raza, fechaNacimiento, peso, tipoMascota) VALUES (?, ?, ?, ?, ?)";
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement ps = connection.prepareStatement(insertQuery)) {
+             PreparedStatement ps = connection.prepareStatement(insertQuery, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, mascota.getNombre());
-            ps.setDate(2, new java.sql.Date(mascota.getFechaNacimiento().getTime()));
-            ps.setDouble(3, mascota.getPeso());
-            ps.setString(4, (mascota instanceof Gato) ? "Gato" : "Perro");
+            ps.setString(2, mascota.getRaza());
+            ps.setDate(3, new java.sql.Date(mascota.getFechaNacimiento().getTime()));
+            ps.setDouble(4, mascota.getPeso());
+            ps.setString(5, mascota.getEspecie());
+            
             ps.executeUpdate();
+            
+            try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    mascota.setId(generatedKeys.getInt(1));
+                }
+            }
         } catch (SQLException e) {
-            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
+            throw new RuntimeException("Error al insertar mascota en el DAO", e);
         }
         return mascota;
-
     }
 
     @Override
@@ -44,34 +49,28 @@ public class MascotaDAOH2impl implements MascotaDAO {
              Statement statement = connection.createStatement();
              ResultSet rs = statement.executeQuery(selectQuery)) {
             while (rs.next()) {
-                String nombre = rs.getString("name");
-                Date fechaNacimiento = rs.getDate("fechaNacimiento");
-                double peso = rs.getDouble("peso");
-                String tipoMascota = rs.getString("tipoMascota");
-
-               if("Gato".equals(tipoMascota)){
-                   mascotas.add(new Gato(nombre, fechaNacimiento, peso));
-               } else if ("Perro".equals(tipoMascota)) {
-                   mascotas.add(new Perro(nombre, fechaNacimiento, peso));
-               }
+                mascotas.add(mapResultSetToMascota(rs));
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
+            throw new RuntimeException("Error al obtener todas las mascotas en el DAO", e);
         }
         return mascotas;
     }
 
     @Override
     public void actualizarMascota(Mascota mascota, int id) {
-        String sql = "UPDATE " + TABLE_NAME + " SET name = ?, peso = ? WHERE id = ?";
+        String sql = "UPDATE " + TABLE_NAME + " SET name = ?, raza = ?, fechaNacimiento = ?, peso = ?, tipoMascota = ? WHERE id = ?";
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setString(1, mascota.getNombre());
-            preparedStatement.setDouble(2, mascota.getPeso());
-            preparedStatement.setInt(3, id);
-            preparedStatement.executeUpdate();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, mascota.getNombre());
+            ps.setString(2, mascota.getRaza());
+            ps.setDate(3, new java.sql.Date(mascota.getFechaNacimiento().getTime()));
+            ps.setDouble(4, mascota.getPeso());
+            ps.setString(5, mascota.getEspecie());
+            ps.setInt(6, id);
+            ps.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
+            throw new RuntimeException("Error al actualizar mascota en el DAO", e);
         }
     }
 
@@ -83,20 +82,11 @@ public class MascotaDAOH2impl implements MascotaDAO {
             ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    String nombre = rs.getString("name");
-                    Date fechaNacimiento = rs.getDate("fechaNacimiento");
-                    double peso = rs.getDouble("peso");
-                    String tipoMascota = rs.getString("tipoMascota");
-
-                    if ("Gato".equals(tipoMascota)) {
-                        return new Gato(nombre, fechaNacimiento, peso);
-                    } else if ("Perro".equals(tipoMascota)) {
-                        return new Perro(nombre, fechaNacimiento, peso);
-                    }
+                    return mapResultSetToMascota(rs);
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
+            throw new RuntimeException("Error al obtener mascota por ID en el DAO", e);
         }
         return null;
     }
@@ -109,7 +99,28 @@ public class MascotaDAOH2impl implements MascotaDAO {
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException("Error al acceder a la base de datos en MascotaDAO", e);
+            throw new RuntimeException("Error al borrar mascota en el DAO", e);
+        }
+    }
+
+    /**
+     * Factory Method interno para instanciación polimórfica.
+     * Mapea una fila del ResultSet a la subclase correcta de Mascota.
+     */
+    private Mascota mapResultSetToMascota(ResultSet rs) throws SQLException {
+        int id = rs.getInt("id");
+        String nombre = rs.getString("name");
+        String raza = rs.getString("raza");
+        Date fechaNacimiento = rs.getDate("fechaNacimiento");
+        double peso = rs.getDouble("peso");
+        String tipoMascota = rs.getString("tipoMascota");
+
+        if ("Gato".equalsIgnoreCase(tipoMascota)) {
+            return new Gato(id, nombre, raza, fechaNacimiento, peso);
+        } else if ("Perro".equalsIgnoreCase(tipoMascota)) {
+            return new Perro(id, nombre, raza, fechaNacimiento, peso);
+        } else {
+            throw new IllegalArgumentException("Tipo de mascota desconocido: " + tipoMascota);
         }
     }
 }

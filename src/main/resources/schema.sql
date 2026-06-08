@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS adoptante (
 CREATE TABLE IF NOT EXISTS Mascota (
     id INTEGER PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(50) NOT NULL,
+    raza VARCHAR(50),
     fechaNacimiento DATE,
     peso DOUBLE NOT NULL,
     tipoMascota VARCHAR(50) NOT NULL
