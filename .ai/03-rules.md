@@ -1,9 +1,12 @@
 # Directivas Estrictas para el Agente (V2)
 
 ## Errores Críticos Swing/FlatLaf
-- **PROHIBIDO** usar `borderWidth`, `arc` u otras propiedades CSS inventadas en contenedores genéricos (`JPanel`) mediante `FlatClientProperties.STYLE`.
-- **Bordes y Radios:** Para asignar bordes, grosores y radios en paneles, DEBES usar EXCLUSIVAMENTE la clase `BorderFactory` nativa de Java o implementaciones personalizadas de `Border` (ej. `BorderFactory.createLineBorder()`, `BorderFactory.createEmptyBorder()`).
-- **Propiedades Válidas:** Solo utiliza propiedades documentadas oficialmente por FlatLaf para cada componente específico (ej. `placeholderText` para `JTextField`).
+- **PROHIBICIÓN TOTAL DE PSEUDO-CSS:** Queda estrictamente prohibido usar `FlatClientProperties.STYLE` con propiedades CSS imaginarias como `focusWidth`, `innerFocusWidth`, `borderWidth`, `arc`, `margin`, `padding`, etc.
+- **Diseño Nativo:** Todo diseño (bordes, márgenes, estados de foco) DEBE realizarse mediante métodos nativos de Java Swing:
+  - Bordes: `BorderFactory.create...`
+  - Foco: `setFocusable(false)` o `setFocusPainted(false)`
+  - Colores: Usar `Color.decode("#HEX")` o constantes como `Color.BLUE`. NUNCA pasar nombres de colores como strings (ej. "Blue") a métodos que esperan componentes de color.
+- **Propiedades Válidas:** Solo utiliza propiedades documentadas oficialmente (ej. `placeholderText` para `JTextField`, `showRevealButton` para `JPasswordField`).
 
 ## Desarrollo de Interfaz
 - **Estándar Visual:** Todo nuevo componente DEBE seguir la estética "Modern SaaS" (Shadcn UI Style).

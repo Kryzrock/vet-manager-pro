@@ -31,8 +31,7 @@ public class VetDataTable extends JTable {
         // Estilo Shadcn UI para la tabla
         putClientProperty(FlatClientProperties.STYLE, "" +
                 "showHorizontalLines: true;" +
-                "intercellSpacing: 0,0;" +
-                "selectionArc: 5;");
+                "intercellSpacing: 0,0;");
                 
         // Alineación y padding de celdas
         setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {

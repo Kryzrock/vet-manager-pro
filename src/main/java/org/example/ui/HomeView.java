@@ -1,6 +1,6 @@
 package org.example.ui;
 
-import com.formdev.flatlaf.FlatClientProperties;
+
 import net.miginfocom.swing.MigLayout;
 import org.example.ui.components.VetHeader;
 import org.example.ui.components.VetMetricCard;
@@ -185,7 +185,9 @@ public class HomeView extends JFrame {
         card.setLayout(new MigLayout("wrap, insets 40, fillx", "[fill]"));
 
         btnGenerarReporte = new JButton("Exportar Datos a CSV", FontIcon.of(MaterialDesignD.DOWNLOAD, 20, Color.WHITE));
-        btnGenerarReporte.putClientProperty(FlatClientProperties.STYLE, "background: #0ea5e9; foreground: #FFFFFF; arc: 8;");
+        btnGenerarReporte.setBackground(Color.decode("#0ea5e9"));
+        btnGenerarReporte.setForeground(Color.WHITE);
+        btnGenerarReporte.setFocusPainted(false);
         btnGenerarReporte.setFont(new Font("Inter", Font.BOLD, 14));
         btnGenerarReporte.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         card.add(btnGenerarReporte, "h 45!, gaptop 20");

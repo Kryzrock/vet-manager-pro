@@ -85,6 +85,9 @@ Para mantener la estabilidad del sistema y evitar errores de compilación/ejecuc
 4. **Binding:** Todo campo de entrada debe tener un ID único para la gestión de errores inline.
 
 ## 8. Errores Críticos Swing/FlatLaf
-- **PROHIBIDO** usar `borderWidth`, `arc` u otras propiedades CSS inventadas en contenedores genéricos (`JPanel`) mediante `FlatClientProperties.STYLE`.
-- **Bordes:** Para asignar bordes y grosores en paneles, DEBES usar EXCLUSIVAMENTE la clase `BorderFactory` (ej. `BorderFactory.createLineBorder(new Color(226, 232, 240), 1)`).
-- **Radios:** Los paneles de Swing no soportan radios nativos vía CSS. Si se requiere un panel redondeado, debe implementarse un `CustomBorder` o usar el fondo del contenedor padre.
+- **PROHIBICIÓN TOTAL DE PSEUDO-CSS:** Estrictamente prohibido usar `FlatClientProperties.STYLE` con strings como `focusWidth`, `innerFocusWidth`, `borderWidth`, `arc`, `margin`, `padding`, etc.
+- **Métodos Nativos:** Todo diseño (bordes, márgenes, colores) DEBE hacerse con métodos nativos de Java Swing:
+  - `BorderFactory` para bordes.
+  - `setBackground()`, `setForeground()` para colores.
+  - `setFocusable(false)` o `setFocusPainted(false)` para quitar el foco visual.
+  - `new Color(...)` o `Color.decode("#HEX")` para instanciar colores. **NUNCA** usar nombres de colores como strings (ej. "Blue").

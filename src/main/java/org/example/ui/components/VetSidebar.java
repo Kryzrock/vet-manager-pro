@@ -80,11 +80,11 @@ public class VetSidebar extends JPanel {
         // Estilo Base con Borde Transparente de 3px para evitar saltos
         btn.setBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, new Color(0,0,0,0)));
         
+        btn.setFocusPainted(false);
+        btn.setFocusable(false);
+        
         btn.putClientProperty(FlatClientProperties.STYLE, "" +
-                "focusWidth: 0;" +
-                "innerFocusWidth: 0;" +
                 "buttonType: borderless;" +
-                "margin: 8,12,8,12;" +
                 "hoverBackground: #f1f5f9;");
 
         // MouseListener para asegurar limpieza visual

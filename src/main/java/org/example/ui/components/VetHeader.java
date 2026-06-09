@@ -29,11 +29,9 @@ public class VetHeader extends JPanel {
         // Search Bar (Estilo Shadcn)
         JTextField searchField = new JTextField();
         searchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Buscar registros, mascotas...");
-        searchField.putClientProperty(FlatClientProperties.STYLE, "" +
-                "arc: 8;" +
-                "background: #f8fafc;" + // Slate-50
-                "borderColor: #e2e8f0;" +
-                "showClearButton: true;");
+        searchField.setBackground(Color.decode("#f8fafc"));
+        searchField.putClientProperty(FlatClientProperties.STYLE, "showClearButton: true;");
+        searchField.setBorder(BorderFactory.createLineBorder(Color.decode("#e2e8f0"), 1));
         searchField.setMargin(new Insets(5, 10, 5, 10));
         add(searchField, "width 320!, gapleft 40");
 
@@ -57,7 +55,8 @@ public class VetHeader extends JPanel {
 
     private JButton createIconButton(org.kordamp.ikonli.Ikon iconCode) {
         JButton btn = new JButton(FontIcon.of(iconCode, 20, new Color(100, 116, 139)));
-        btn.putClientProperty(FlatClientProperties.STYLE, "buttonType: borderless; arc: 8; hoverBackground: #f1f5f9;");
+        btn.putClientProperty(FlatClientProperties.STYLE, "buttonType: borderless; hoverBackground: #f1f5f9;");
+        btn.setFocusPainted(false);
         btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return btn;
     }

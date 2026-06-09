@@ -33,7 +33,7 @@ public class MascotasView extends JPanel {
 
     public MascotasView() {
         setLayout(new MigLayout("fill, insets 24", "[350!]24[grow, fill]", "fill"));
-        setBackground(new Color(248, 250, 262)); // Slate-50 background
+        setBackground(new Color(248, 250, 252)); // Slate-50 background
 
         initFormPanel();
         initTablePanel();
@@ -74,15 +74,18 @@ public class MascotasView extends JPanel {
         btnPanel.setOpaque(false);
 
         btnGuardar = new JButton("Guardar", FontIcon.of(MaterialDesignC.CHECK_CIRCLE_OUTLINE, 18, Color.WHITE));
-        btnGuardar.setBackground(new Color(37, 99, 235)); // Blue-600
+        btnGuardar.setBackground(Color.decode("#2563EB"));
         btnGuardar.setForeground(Color.WHITE);
-        btnGuardar.putClientProperty(FlatClientProperties.STYLE, "focusWidth: 0;");
+        btnGuardar.setFocusPainted(false);
 
         btnLimpiar = new JButton("Limpiar", FontIcon.of(MaterialDesignP.PLUS_CIRCLE_OUTLINE, 18, new Color(71, 85, 105)));
+        btnLimpiar.setFocusPainted(false);
 
         btnEliminar = new JButton("Eliminar", FontIcon.of(MaterialDesignT.TRASH_CAN_OUTLINE, 18, new Color(220, 38, 38)));
         btnEliminar.setForeground(new Color(220, 38, 38));
-        btnEliminar.putClientProperty(FlatClientProperties.STYLE, "borderColor: #fca5a5;");
+        btnEliminar.setBackground(Color.WHITE);
+        btnEliminar.setFocusPainted(false);
+        btnEliminar.setBorder(BorderFactory.createLineBorder(Color.decode("#fca5a5"), 1));
 
         btnPanel.add(btnLimpiar, "growx");
         btnPanel.add(btnGuardar, "growx, wrap");
@@ -142,7 +145,6 @@ public class MascotasView extends JPanel {
     private JTextField createStyledTextField(String placeholder) {
         JTextField field = new JTextField();
         field.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeholder);
-        field.putClientProperty(FlatClientProperties.STYLE, "arc: 8;");
         field.setMargin(new Insets(5, 10, 5, 10));
         return field;
     }

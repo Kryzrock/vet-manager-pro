@@ -76,10 +76,9 @@ public class LoginView extends JFrame {
 
         // BOTÓN LOGIN (Acción Principal)
         login = new JButton("Iniciar Sesión");
-        login.putClientProperty(FlatClientProperties.STYLE, "" +
-                "background: #007AFF;" +
-                "foreground: #FFFFFF;" +
-                "focusWidth: 0;");
+        login.setBackground(Color.decode("#007AFF"));
+        login.setForeground(Color.WHITE);
+        login.setFocusPainted(false);
         login.setFont(new Font("Inter", Font.BOLD, 14));
         login.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         card.add(login, "h 45!, gapbottom 20");

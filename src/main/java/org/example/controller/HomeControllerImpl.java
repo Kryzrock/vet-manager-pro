@@ -1,7 +1,9 @@
 package org.example.controller;
 
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
+import org.example.DAO.h2.MascotaDAOH2impl;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
+import org.example.DAO.interfaces.MascotaDAO;
 import org.example.controller.interfaces.HomeController;
 import org.example.models.Adopcion;
 import org.example.service.interfaces.AdopcionService;
@@ -15,14 +17,22 @@ import java.io.File;
 public class HomeControllerImpl implements HomeController {
     private HomeView view;
     private AdopcionService adopcionService;
+    private MascotasControllerImpl mascotasController;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
         this.adopcionService = adopcionService;
+        
+        // Inicializar controlador de Mascotas
+        MascotaDAO mascotaDAO = new MascotaDAOH2impl();
+        this.mascotasController = new MascotasControllerImpl(view.getMascotasView(), mascotaDAO);
 
         // Configurar navegación
         this.view.setHomeAction(e -> this.view.showPanel("Home"));
-        this.view.setMascotasAction(e -> this.view.showPanel("Mascotas"));
+        this.view.setMascotasAction(e -> {
+            this.view.showPanel("Mascotas");
+            this.mascotasController.cargarTabla();
+        });
         this.view.setAdoptantesAction(e -> this.view.showPanel("Adoptantes"));
         this.view.setAdopcionesAction(e -> this.view.showPanel("Adopciones"));
         this.view.setEmpleadosAction(e -> this.view.showPanel("Empleados"));
