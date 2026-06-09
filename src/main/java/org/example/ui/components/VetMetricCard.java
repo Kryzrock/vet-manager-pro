@@ -18,10 +18,7 @@ public class VetMetricCard extends JPanel {
         setLayout(new MigLayout("insets 16", "[fill, grow][]", "[]4[]"));
         
         setBackground(Color.WHITE);
-        putClientProperty(FlatClientProperties.STYLE, "" +
-                "arc: 10;" +
-                "borderWidth: 1;" +
-                "borderColor: #e2e8f0;"); // Slate-200
+        setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
 
         JLabel lblTitle = new JLabel(title);
         lblTitle.setFont(new Font("Inter", Font.PLAIN, 13));

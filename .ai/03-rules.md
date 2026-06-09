@@ -1,7 +1,13 @@
 # Directivas Estrictas para el Agente (V2)
 
+## Errores Críticos Swing/FlatLaf
+- **PROHIBIDO** usar `borderWidth`, `arc` u otras propiedades CSS inventadas en contenedores genéricos (`JPanel`) mediante `FlatClientProperties.STYLE`.
+- **Bordes y Radios:** Para asignar bordes, grosores y radios en paneles, DEBES usar EXCLUSIVAMENTE la clase `BorderFactory` nativa de Java o implementaciones personalizadas de `Border` (ej. `BorderFactory.createLineBorder()`, `BorderFactory.createEmptyBorder()`).
+- **Propiedades Válidas:** Solo utiliza propiedades documentadas oficialmente por FlatLaf para cada componente específico (ej. `placeholderText` para `JTextField`).
+
 ## Desarrollo de Interfaz
-- **Estándar Visual:** Todo nuevo componente DEBE seguir la estética "Modern SaaS" (Shadcn UI Style): bordes de 1px, radios de 10px, paleta Slate/Sky Blue.
+- **Estándar Visual:** Todo nuevo componente DEBE seguir la estética "Modern SaaS" (Shadcn UI Style).
+
 - **Biblioteca VetComponents:** Antes de crear un panel complejo, verifica si puede ser abstraído en un componente reutilizable en `org.example.ui.components`.
 - **Concurrencia:** Toda actualización de UI DEBE ocurrir en el EDT (`SwingUtilities.invokeLater`).
 

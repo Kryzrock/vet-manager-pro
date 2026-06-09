@@ -42,7 +42,7 @@ public class MascotasView extends JPanel {
     private void initFormPanel() {
         JPanel formCard = new JPanel(new MigLayout("fillx, insets 20", "[fill, grow]", "[]15[]10[]15[]10[]15[]10[]15[]10[]15[]10[]30[]"));
         formCard.setBackground(Color.WHITE);
-        formCard.putClientProperty(FlatClientProperties.STYLE, "arc: 12; borderWidth: 1; borderColor: #e2e8f0;");
+        formCard.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
 
         // Header del Formulario
         JLabel title = new JLabel("Registro de Mascota");
@@ -52,7 +52,6 @@ public class MascotasView extends JPanel {
         // Campos
         txtNombre = createStyledTextField("Nombre de la mascota");
         cbEspecie = new JComboBox<>(new String[]{"Perro", "Gato"});
-        cbEspecie.putClientProperty(FlatClientProperties.STYLE, "arc: 8;");
         
         txtRaza = createStyledTextField("Raza (ej. Labrador, Persa)");
         
@@ -61,7 +60,6 @@ public class MascotasView extends JPanel {
         dateSettings.setFormatForDatesCommonEra("yyyy-MM-dd");
         datePicker = new DatePicker(dateSettings);
         datePicker.setDateToToday();
-        datePicker.getComponentDateTextField().putClientProperty(FlatClientProperties.STYLE, "arc: 8;");
 
         txtPeso = createStyledTextField("Peso en Kg");
 
@@ -78,14 +76,13 @@ public class MascotasView extends JPanel {
         btnGuardar = new JButton("Guardar", FontIcon.of(MaterialDesignC.CHECK_CIRCLE_OUTLINE, 18, Color.WHITE));
         btnGuardar.setBackground(new Color(37, 99, 235)); // Blue-600
         btnGuardar.setForeground(Color.WHITE);
-        btnGuardar.putClientProperty(FlatClientProperties.STYLE, "arc: 8; borderWidth: 0; focusWidth: 0;");
+        btnGuardar.putClientProperty(FlatClientProperties.STYLE, "focusWidth: 0;");
 
         btnLimpiar = new JButton("Limpiar", FontIcon.of(MaterialDesignP.PLUS_CIRCLE_OUTLINE, 18, new Color(71, 85, 105)));
-        btnLimpiar.putClientProperty(FlatClientProperties.STYLE, "arc: 8;");
 
         btnEliminar = new JButton("Eliminar", FontIcon.of(MaterialDesignT.TRASH_CAN_OUTLINE, 18, new Color(220, 38, 38)));
         btnEliminar.setForeground(new Color(220, 38, 38));
-        btnEliminar.putClientProperty(FlatClientProperties.STYLE, "arc: 8; borderColor: #fca5a5;");
+        btnEliminar.putClientProperty(FlatClientProperties.STYLE, "borderColor: #fca5a5;");
 
         btnPanel.add(btnLimpiar, "growx");
         btnPanel.add(btnGuardar, "growx, wrap");
@@ -127,7 +124,7 @@ public class MascotasView extends JPanel {
     private void initTablePanel() {
         JPanel tableCard = new JPanel(new MigLayout("fill, insets 0", "[fill, grow]", "fill"));
         tableCard.setBackground(Color.WHITE);
-        tableCard.putClientProperty(FlatClientProperties.STYLE, "arc: 12; borderWidth: 1; borderColor: #e2e8f0;");
+        tableCard.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
 
         String[] columns = {"ID", "Nombre", "Especie", "Raza", "Peso"};
         DefaultTableModel model = new DefaultTableModel(columns, 0);

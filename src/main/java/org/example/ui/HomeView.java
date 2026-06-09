@@ -78,7 +78,10 @@ public class HomeView extends JFrame {
 
         // Registrar Paneles
         contentPanel.add(createDashboardPanel(), "Home");
-        contentPanel.add(createPlaceholderPanel("Gestión de Mascotas", MaterialDesignC.CAT), "Mascotas");
+        
+        mascotasView = new MascotasView();
+        contentPanel.add(mascotasView, "Mascotas");
+        
         contentPanel.add(createPlaceholderPanel("Gestión de Adoptantes", MaterialDesignA.ACCOUNT_GROUP), "Adoptantes");
         contentPanel.add(createAdopcionesPanel(), "Adopciones");
         contentPanel.add(createPlaceholderPanel("Gestión de Empleados", MaterialDesignA.ACCOUNT_COG), "Empleados");
@@ -86,6 +89,9 @@ public class HomeView extends JFrame {
         mainArea.add(contentPanel, BorderLayout.CENTER);
         add(mainArea, BorderLayout.CENTER);
     }
+
+    private MascotasView mascotasView;
+    public MascotasView getMascotasView() { return mascotasView; }
 
     private JPanel createDashboardPanel() {
         JPanel panel = new JPanel(new MigLayout("wrap 4, fillx, insets 0", "[fill, grow]", "[]20[]20[]"));
@@ -129,7 +135,7 @@ public class HomeView extends JFrame {
     private JPanel createStyledCard(String title) {
         JPanel card = new JPanel(new MigLayout("wrap, fillx, insets 20", "[fill]"));
         card.setBackground(Color.WHITE);
-        card.putClientProperty(FlatClientProperties.STYLE, "arc: 12; borderWidth: 1; borderColor: #e2e8f0;");
+        card.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
         
         JLabel lblTitle = new JLabel(title);
         lblTitle.setFont(new Font("Inter", Font.BOLD, 16));
@@ -143,7 +149,7 @@ public class HomeView extends JFrame {
     private JPanel createAlertItem(String message, Color color) {
         JPanel alert = new JPanel(new MigLayout("insets 12", "[]10[grow]"));
         alert.setBackground(Color.WHITE);
-        alert.putClientProperty(FlatClientProperties.STYLE, "arc: 10; borderWidth: 1; borderColor: #e2e8f0;");
+        alert.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
         
         JLabel dot = new JLabel(FontIcon.of(MaterialDesignC.CIRCLE, 10, color));
         JLabel msg = new JLabel(message);

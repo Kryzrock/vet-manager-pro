@@ -81,8 +81,6 @@ public class VetSidebar extends JPanel {
         btn.setBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, new Color(0,0,0,0)));
         
         btn.putClientProperty(FlatClientProperties.STYLE, "" +
-                "arc: 8;" +
-                "borderWidth: 0;" +
                 "focusWidth: 0;" +
                 "innerFocusWidth: 0;" +
                 "buttonType: borderless;" +

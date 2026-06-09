@@ -83,3 +83,8 @@ Para mantener la estabilidad del sistema y evitar errores de compilación/ejecuc
 2. **Validación:** PROHIBIDO usar `JOptionPane` para validaciones de formularios (campos vacíos, formatos). Usa SIEMPRE **Validación Inline** mediante etiquetas `JLabel` rojas (#EF4444) ocultas que se muestran dinámicamente.
 3. **Fechas:** OBLIGATORIO usar `LGoodDatePicker` para cualquier campo de fecha. PROHIBIDO usar `JTextField` para entrada de fechas.
 4. **Binding:** Todo campo de entrada debe tener un ID único para la gestión de errores inline.
+
+## 8. Errores Críticos Swing/FlatLaf
+- **PROHIBIDO** usar `borderWidth`, `arc` u otras propiedades CSS inventadas en contenedores genéricos (`JPanel`) mediante `FlatClientProperties.STYLE`.
+- **Bordes:** Para asignar bordes y grosores en paneles, DEBES usar EXCLUSIVAMENTE la clase `BorderFactory` (ej. `BorderFactory.createLineBorder(new Color(226, 232, 240), 1)`).
+- **Radios:** Los paneles de Swing no soportan radios nativos vía CSS. Si se requiere un panel redondeado, debe implementarse un `CustomBorder` o usar el fondo del contenedor padre.

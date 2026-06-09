@@ -44,11 +44,7 @@ public class LoginView extends JFrame {
         // CARD PRINCIPAL
         JPanel card = new JPanel(new MigLayout("wrap, fillx, insets 40 50 40 50", "[fill]"));
         card.setBackground(Color.WHITE);
-        
-        // Efecto de bordes redondeados y sombra (vía propiedades de FlatLaf)
-        card.putClientProperty(FlatClientProperties.STYLE, "" +
-                "arc: 20;" +
-                "background: #FFFFFF;");
+        card.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
         
         // TÍTULO Y SUBTÍTULO
         JLabel title = new JLabel("Bienvenido de nuevo");
@@ -71,12 +67,11 @@ public class LoginView extends JFrame {
         card.add(new JLabel("Email o Usuario"), "gapbottom 5");
         username = new JTextField();
         username.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "ejemplo@veterinaria.com");
-        username.putClientProperty(FlatClientProperties.STYLE, "arc: 10;");
         card.add(username, "h 40!, gapbottom 15");
 
         card.add(new JLabel("Contraseña"), "gapbottom 5");
         password = new JPasswordField();
-        password.putClientProperty(FlatClientProperties.STYLE, "arc: 10; showRevealButton: true;");
+        password.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true;");
         card.add(password, "h 40!, gapbottom 25");
 
         // BOTÓN LOGIN (Acción Principal)
@@ -84,8 +79,6 @@ public class LoginView extends JFrame {
         login.putClientProperty(FlatClientProperties.STYLE, "" +
                 "background: #007AFF;" +
                 "foreground: #FFFFFF;" +
-                "arc: 10;" +
-                "borderWidth: 0;" +
                 "focusWidth: 0;");
         login.setFont(new Font("Inter", Font.BOLD, 14));
         login.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
