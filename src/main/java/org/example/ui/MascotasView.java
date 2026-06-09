@@ -1,6 +1,8 @@
 package org.example.ui;
 
 import com.formdev.flatlaf.FlatClientProperties;
+import com.github.lgooddatepicker.components.DatePicker;
+import com.github.lgooddatepicker.components.DatePickerSettings;
 import net.miginfocom.swing.MigLayout;
 import org.example.ui.components.VetDataTable;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
@@ -11,17 +13,23 @@ import org.kordamp.ikonli.swing.FontIcon;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * MascotasView: Vista principal para el CRUD de Mascotas.
- * Implementa el Design System V2 con MigLayout.
+ * Implementa el Design System V2 con MigLayout y Validación Inline.
  */
 public class MascotasView extends JPanel {
 
-    private JTextField txtNombre, txtRaza, txtFechaNac, txtPeso;
+    private JTextField txtNombre, txtRaza, txtPeso;
+    private DatePicker datePicker;
     private JComboBox<String> cbEspecie;
     private VetDataTable dataTable;
     private JButton btnGuardar, btnLimpiar, btnEliminar;
+    
+    // Mapa para gestionar etiquetas de error dinámicamente
+    private final Map<String, JLabel> errorLabels = new HashMap<>();
 
     public MascotasView() {
         setLayout(new MigLayout("fill, insets 24", "[350!]24[grow, fill]", "fill"));
@@ -32,7 +40,7 @@ public class MascotasView extends JPanel {
     }
 
     private void initFormPanel() {
-        JPanel formCard = new JPanel(new MigLayout("fillx, insets 20", "[fill, grow]", "[]15[]10[]15[]10[]15[]10[]15[]10[]30[]"));
+        JPanel formCard = new JPanel(new MigLayout("fillx, insets 20", "[fill, grow]", "[]15[]10[]15[]10[]15[]10[]15[]10[]15[]10[]30[]"));
         formCard.setBackground(Color.WHITE);
         formCard.putClientProperty(FlatClientProperties.STYLE, "arc: 12; borderWidth: 1; borderColor: #e2e8f0;");
 
@@ -47,14 +55,21 @@ public class MascotasView extends JPanel {
         cbEspecie.putClientProperty(FlatClientProperties.STYLE, "arc: 8;");
         
         txtRaza = createStyledTextField("Raza (ej. Labrador, Persa)");
-        txtFechaNac = createStyledTextField("YYYY-MM-DD");
+        
+        DatePickerSettings dateSettings = new DatePickerSettings();
+        dateSettings.setAllowEmptyDates(false);
+        dateSettings.setFormatForDatesCommonEra("yyyy-MM-dd");
+        datePicker = new DatePicker(dateSettings);
+        datePicker.setDateToToday();
+        datePicker.getComponentDateTextField().putClientProperty(FlatClientProperties.STYLE, "arc: 8;");
+
         txtPeso = createStyledTextField("Peso en Kg");
 
-        addFormField(formCard, "Nombre", txtNombre);
-        addFormField(formCard, "Especie", cbEspecie);
-        addFormField(formCard, "Raza", txtRaza);
-        addFormField(formCard, "Fecha de Nacimiento", txtFechaNac);
-        addFormField(formCard, "Peso", txtPeso);
+        addFormField(formCard, "Nombre", txtNombre, "nombre");
+        addFormField(formCard, "Especie", cbEspecie, "especie");
+        addFormField(formCard, "Raza", txtRaza, "raza");
+        addFormField(formCard, "Fecha de Nacimiento", datePicker, "fecha");
+        addFormField(formCard, "Peso", txtPeso, "peso");
 
         // Botones
         JPanel btnPanel = new JPanel(new MigLayout("insets 0, fillx", "[grow]10[grow]"));
@@ -77,8 +92,36 @@ public class MascotasView extends JPanel {
         btnPanel.add(btnEliminar, "growx, span 2, gaptop 10");
 
         formCard.add(btnPanel, "growx");
-
         add(formCard, "north");
+    }
+
+    private void addFormField(JPanel panel, String labelText, JComponent component, String fieldId) {
+        JLabel label = new JLabel(labelText);
+        label.setFont(new Font("Inter", Font.PLAIN, 13));
+        label.setForeground(new Color(71, 85, 105)); // Slate-600
+        panel.add(label, "wrap");
+        panel.add(component, "growx, wrap");
+        
+        JLabel errorLabel = new JLabel("Error message");
+        errorLabel.setFont(new Font("Inter", Font.PLAIN, 11));
+        errorLabel.setForeground(new Color(239, 68, 68)); // Red-500
+        errorLabel.setVisible(false);
+        errorLabels.put(fieldId, errorLabel);
+        panel.add(errorLabel, "wrap, gapbottom 5");
+    }
+
+    public void showFieldError(String fieldId, String message) {
+        JLabel lbl = errorLabels.get(fieldId);
+        if (lbl != null) {
+            lbl.setText(message);
+            lbl.setVisible(true);
+            revalidate();
+        }
+    }
+
+    public void clearErrors() {
+        errorLabels.values().forEach(lbl -> lbl.setVisible(false));
+        revalidate();
     }
 
     private void initTablePanel() {
@@ -99,14 +142,6 @@ public class MascotasView extends JPanel {
         add(tableCard, "grow");
     }
 
-    private void addFormField(JPanel panel, String labelText, JComponent component) {
-        JLabel label = new JLabel(labelText);
-        label.setFont(new Font("Inter", Font.MEDIUM, 13));
-        label.setForeground(new Color(71, 85, 105)); // Slate-600
-        panel.add(label, "wrap");
-        panel.add(component, "growx, wrap");
-    }
-
     private JTextField createStyledTextField(String placeholder) {
         JTextField field = new JTextField();
         field.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeholder);
@@ -114,4 +149,15 @@ public class MascotasView extends JPanel {
         field.setMargin(new Insets(5, 10, 5, 10));
         return field;
     }
+
+    // Getters
+    public JTextField getTxtNombre() { return txtNombre; }
+    public JTextField getTxtRaza() { return txtRaza; }
+    public JTextField getTxtPeso() { return txtPeso; }
+    public DatePicker getDatePicker() { return datePicker; }
+    public JComboBox<String> getCbEspecie() { return cbEspecie; }
+    public VetDataTable getDataTable() { return dataTable; }
+    public JButton getBtnGuardar() { return btnGuardar; }
+    public JButton getBtnLimpiar() { return btnLimpiar; }
+    public JButton getBtnEliminar() { return btnEliminar; }
 }

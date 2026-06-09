@@ -72,3 +72,14 @@ Visual logic is encapsulated into the **VetComponents** library:
 - **HiDPI:** Support enabled for modern displays.
 - **Layout Managers:** `MigLayout` for complex forms, `BorderLayout` for main shell.
 - **Iconography:** **Ikonli** (Material Design / FontAwesome).
+
+## 7. Reglas Estrictas Anti-Alucinaciones
+Para mantener la estabilidad del sistema y evitar errores de compilación/ejecución:
+
+1. **Fuentes:** PROHIBIDO usar constantes de fuente inexistentes en Java AWT (ej. `Font.MEDIUM`, `Font.SEMIBOLD`, `Font.REGULAR`). Usa ÚNICAMENTE:
+   - `Font.PLAIN`
+   - `Font.BOLD`
+   - `Font.ITALIC`
+2. **Validación:** PROHIBIDO usar `JOptionPane` para validaciones de formularios (campos vacíos, formatos). Usa SIEMPRE **Validación Inline** mediante etiquetas `JLabel` rojas (#EF4444) ocultas que se muestran dinámicamente.
+3. **Fechas:** OBLIGATORIO usar `LGoodDatePicker` para cualquier campo de fecha. PROHIBIDO usar `JTextField` para entrada de fechas.
+4. **Binding:** Todo campo de entrada debe tener un ID único para la gestión de errores inline.

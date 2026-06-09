@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * MascotasControllerImpl: Orquestador MVC para la gestión de Mascotas.
- * Maneja la lógica polimórfica y el binding de datos con tipado fuerte.
+ * Maneja la lógica polimórfica y validación inline.
  */
 public class MascotasControllerImpl {
 
@@ -51,37 +51,64 @@ public class MascotasControllerImpl {
     }
 
     private void guardarMascota() {
-        try {
-            String nombre = view.getTxtNombre().getText();
-            String raza = view.getTxtRaza().getText();
-            String especie = (String) view.getCbEspecie().getSelectedItem();
-            double peso = Double.parseDouble(view.getTxtPeso().getText());
-            
-            // Tipado Fuerte: Recuperación nativa de LocalDate
-            LocalDate localDate = view.getDatePicker().getDate();
-            Date fechaNac = Date.valueOf(localDate);
+        view.clearErrors();
+        boolean hasError = false;
 
+        String nombre = view.getTxtNombre().getText().trim();
+        String raza = view.getTxtRaza().getText().trim();
+        String pesoStr = view.getTxtPeso().getText().trim();
+        String especie = (String) view.getCbEspecie().getSelectedItem();
+        LocalDate localDate = view.getDatePicker().getDate();
+
+        // Validaciones Inline
+        if (nombre.isEmpty()) {
+            view.showFieldError("nombre", "El nombre es obligatorio");
+            hasError = true;
+        }
+        if (raza.isEmpty()) {
+            view.showFieldError("raza", "La raza es obligatoria");
+            hasError = true;
+        }
+        if (localDate == null) {
+            view.showFieldError("fecha", "Seleccione una fecha válida");
+            hasError = true;
+        }
+        
+        double peso = 0;
+        try {
+            if (pesoStr.isEmpty()) {
+                view.showFieldError("peso", "El peso es obligatorio");
+                hasError = true;
+            } else {
+                peso = Double.parseDouble(pesoStr);
+                if (peso <= 0) {
+                    view.showFieldError("peso", "El peso debe ser mayor a 0");
+                    hasError = true;
+                }
+            }
+        } catch (NumberFormatException ex) {
+            view.showFieldError("peso", "Formato numérico inválido");
+            hasError = true;
+        }
+
+        if (hasError) return;
+
+        try {
+            Date fechaNac = Date.valueOf(localDate);
             Mascota nuevaMascota;
             
-            // Instanciación Polimórfica
             if ("Perro".equalsIgnoreCase(especie)) {
                 nuevaMascota = new Perro(nombre, raza, fechaNac, peso);
-            } else if ("Gato".equalsIgnoreCase(especie)) {
-                nuevaMascota = new Gato(nombre, raza, fechaNac, peso);
             } else {
-                throw new IllegalArgumentException("Especie no soportada");
+                nuevaMascota = new Gato(nombre, raza, fechaNac, peso);
             }
 
             mascotaDAO.guardarMascota(nuevaMascota);
-            JOptionPane.showMessageDialog(view, "Mascota guardada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            
             limpiarFormulario();
             cargarTabla();
             
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(view, "El peso debe ser un valor numérico", "Error de Validación", JOptionPane.ERROR_MESSAGE);
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(view, "Error al guardar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(view, "Error al guardar en base de datos: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -105,5 +132,6 @@ public class MascotasControllerImpl {
         view.getTxtPeso().setText("");
         view.getDatePicker().setDateToToday();
         view.getCbEspecie().setSelectedIndex(0);
+        view.clearErrors();
     }
 }
