@@ -104,6 +104,7 @@ public class MascotasControllerImpl {
             }
 
             mascotaDAO.guardarMascota(nuevaMascota);
+            JOptionPane.showMessageDialog(view, "Mascota guardada exitosamente", "Éxito", JOptionPane.INFORMATION_MESSAGE);
             limpiarFormulario();
             cargarTabla();
             
