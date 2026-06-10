@@ -27,13 +27,15 @@
 - [x] Refactorización de `HomeView` con estética Shadcn UI.
 - [x] Sistema de navegación (Sidebar) con estados y Logout funcional.
 
-### [ ] Fase 5: CRUDs y Polimorfismo (DESBLOQUEADO)
-- [ ] Implementar CRUD real de Mascotas (Soporte Gato/Perro).
-- [ ] Implementar CRUD de Adoptantes con validación de DNI.
-- [ ] Gestión de Adopciones vinculando DAOs reales.
-- [ ] Aplicar métodos polimórficos en la lógica de visualización de mascotas.
+### [x] Fase 5: CRUDs y Polimorfismo (COMPLETADA)
+- [x] Implementar CRUD real de Mascotas (Soporte Gato/Perro).
+- [x] Implementar CRUD de Adoptantes con validación de DNI.
+- [x] Gestión de Adopciones vinculando DAOs reales.
+- [x] Aplicar métodos polimórficos en la lógica de visualización de mascotas.
 
-### [ ] Fase 6: Finalización y Empaquetado
+### [/] Fase 6: Sistema de Reportes Avanzados (EN PROGRESO)
+- [x] Backend: ReportesDAO con SQL avanzado y esquema auditado en español.
+- [ ] Interfaz Gráfica de Reportes (Dashboard de Métricas).
 - [ ] Pruebas de integración completas.
 - [ ] Generación de JAR ejecutable.
 - [ ] Documentación final de usuario.

@@ -23,3 +23,6 @@
 - **Roadmap:** Actualizar `05-roadmap.md` al finalizar cada tarea importante.
 - **Changelogs:** Mantener un registro detallado por fase (`changelog-faseX.md`).
 - **Git:** Commits atómicos siguiendo **Conventional Commits**. No commitear bases de datos (`.mv.db`).
+
+## Anti-Alucinaciones
+- **VetDataTable:** PROHIBIDO instanciar `VetDataTable` pasando arrays de columnas en el constructor. Siempre se debe usar el constructor vacío `new VetDataTable()` y luego inyectar un `DefaultTableModel` con las columnas y datos correspondientes mediante `.setModel()`.
