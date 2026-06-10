@@ -15,6 +15,7 @@ import java.awt.*;
 public class VetHeader extends JPanel {
 
     private final JLabel sectionTitle;
+    private final JTextField searchField;
 
     public VetHeader(String title) {
         setLayout(new MigLayout("fill, insets 12 24 12 24", "[][push][][][]", "center"));
@@ -27,7 +28,7 @@ public class VetHeader extends JPanel {
         add(sectionTitle);
 
         // Search Bar (Estilo Shadcn)
-        JTextField searchField = new JTextField();
+        searchField = new JTextField();
         searchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Buscar registros, mascotas...");
         searchField.setBackground(Color.decode("#f8fafc"));
         searchField.putClientProperty(FlatClientProperties.STYLE, "showClearButton: true;");
@@ -63,5 +64,9 @@ public class VetHeader extends JPanel {
 
     public void setTitle(String title) {
         sectionTitle.setText(title);
+    }
+
+    public JTextField getSearchField() {
+        return searchField;
     }
 }

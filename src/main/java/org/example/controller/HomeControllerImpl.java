@@ -1,8 +1,10 @@
 package org.example.controller;
 
+import org.example.DAO.h2.BuscadorDAOH2Impl;
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.h2.MascotaDAOH2impl;
 import org.example.DAO.h2.ReportesDAOH2Impl;
+import org.example.DAO.interfaces.BuscadorDAO;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.DAO.interfaces.MascotaDAO;
 import org.example.DAO.interfaces.ReportesDAO;
@@ -11,6 +13,7 @@ import org.example.models.Adopcion;
 import org.example.service.interfaces.AdopcionService;
 import org.example.ui.HomeView;
 import org.example.ui.LoginView;
+import org.example.ui.ResultadosBusquedaView;
 
 import javax.swing.*;
 
@@ -21,6 +24,7 @@ public class HomeControllerImpl implements HomeController {
     private AdopcionService adopcionService;
     private MascotasControllerImpl mascotasController;
     private ReportesControllerImpl reportesController;
+    private BuscadorControllerImpl buscadorController;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
@@ -33,6 +37,12 @@ public class HomeControllerImpl implements HomeController {
         // Inicializar controlador de Reportes
         ReportesDAO reportesDAO = new ReportesDAOH2Impl();
         this.reportesController = new ReportesControllerImpl(view.getReportesView(), reportesDAO);
+
+        // Inicializar controlador de Búsqueda Global
+        BuscadorDAO buscadorDAO = new BuscadorDAOH2Impl();
+        ResultadosBusquedaView busquedaView = new ResultadosBusquedaView();
+        this.view.addContentPanel(busquedaView, "BUSQUEDA");
+        this.buscadorController = new BuscadorControllerImpl(buscadorDAO, busquedaView, view.getHeader(), view);
 
         // Configurar navegación
         this.view.setHomeAction(e -> this.view.showPanel("Home"));

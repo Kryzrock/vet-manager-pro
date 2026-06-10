@@ -209,6 +209,14 @@ public class HomeView extends JFrame {
         cardLayout.show(contentPanel, name);
     }
 
+    public void addContentPanel(JPanel panel, String name) {
+        contentPanel.add(panel, name);
+    }
+
+    public VetHeader getHeader() {
+        return header;
+    }
+
     private String getSectionTitle(String name) {
         return switch (name) {
             case "Home" -> "Resumen General";
@@ -217,6 +225,7 @@ public class HomeView extends JFrame {
             case "Adopciones" -> "Gestión de Adopciones";
             case "Empleados" -> "Gestión de Personal";
             case "Reportes" -> "Reportes y Métricas Avanzadas";
+            case "BUSQUEDA" -> "Resultados de Búsqueda Global";
             default -> "Sistema";
         };
     }
