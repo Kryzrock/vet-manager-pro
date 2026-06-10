@@ -1,9 +1,11 @@
 package org.example.controller;
 
+import org.example.DAO.h2.BackupDAOH2Impl;
 import org.example.DAO.h2.BuscadorDAOH2Impl;
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.h2.MascotaDAOH2impl;
 import org.example.DAO.h2.ReportesDAOH2Impl;
+import org.example.DAO.interfaces.BackupDAO;
 import org.example.DAO.interfaces.BuscadorDAO;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.DAO.interfaces.MascotaDAO;
@@ -11,6 +13,7 @@ import org.example.DAO.interfaces.ReportesDAO;
 import org.example.controller.interfaces.HomeController;
 import org.example.models.Adopcion;
 import org.example.service.interfaces.AdopcionService;
+import org.example.ui.BackupView;
 import org.example.ui.HomeView;
 import org.example.ui.LoginView;
 import org.example.ui.ResultadosBusquedaView;
@@ -25,6 +28,7 @@ public class HomeControllerImpl implements HomeController {
     private MascotasControllerImpl mascotasController;
     private ReportesControllerImpl reportesController;
     private BuscadorControllerImpl buscadorController;
+    private BackupControllerImpl backupController;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
@@ -44,6 +48,12 @@ public class HomeControllerImpl implements HomeController {
         this.view.addContentPanel(busquedaView, "BUSQUEDA");
         this.buscadorController = new BuscadorControllerImpl(buscadorDAO, busquedaView, view.getHeader(), view);
 
+        // Inicializar controlador de Backup y Sistema
+        BackupDAO backupDAO = new BackupDAOH2Impl();
+        BackupView backupView = new BackupView();
+        this.view.addContentPanel(backupView, "BACKUP");
+        this.backupController = new BackupControllerImpl(backupDAO, backupView);
+
         // Configurar navegación
         this.view.setHomeAction(e -> this.view.showPanel("Home"));
         this.view.setMascotasAction(e -> {
@@ -57,6 +67,7 @@ public class HomeControllerImpl implements HomeController {
             this.view.showPanel("Reportes");
             this.reportesController.cargarMetricasIniciales();
         });
+        this.view.setBackupAction(e -> this.view.showPanel("BACKUP"));
 
         // Configurar acciones de botones
         this.view.setGenerarReporteAction(e -> generarReporte());

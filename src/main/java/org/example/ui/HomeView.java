@@ -33,6 +33,7 @@ public class HomeView extends JFrame {
     private JButton btnAdopciones;
     private JButton btnEmpleados;
     private JButton btnReportes;
+    private JButton btnBackup;
     
     // Botones de acciones específicas
     private JButton btnGenerarReporte;
@@ -62,6 +63,7 @@ public class HomeView extends JFrame {
         btnAdopciones = sidebar.addMenuItem("Adopciones", MaterialDesignF.FILE_DOCUMENT);
         btnEmpleados = sidebar.addMenuItem("Empleados", MaterialDesignA.ACCOUNT_COG);
         btnReportes = sidebar.addMenuItem("Reportes", MaterialDesignC.CHART_BAR);
+        btnBackup = sidebar.addMenuItem("Respaldo y Sistema", MaterialDesignD.DATABASE_SYNC);
         add(sidebar, BorderLayout.WEST);
 
         // --- MAIN AREA ---
@@ -226,6 +228,7 @@ public class HomeView extends JFrame {
             case "Empleados" -> "Gestión de Personal";
             case "Reportes" -> "Reportes y Métricas Avanzadas";
             case "BUSQUEDA" -> "Resultados de Búsqueda Global";
+            case "BACKUP" -> "Respaldo y Seguridad de Datos";
             default -> "Sistema";
         };
     }
@@ -236,6 +239,7 @@ public class HomeView extends JFrame {
     public void setAdopcionesAction(ActionListener listener) { btnAdopciones.addActionListener(listener); }
     public void setEmpleadosAction(ActionListener listener) { btnEmpleados.addActionListener(listener); }
     public void setReportesAction(ActionListener listener) { btnReportes.addActionListener(listener); }
+    public void setBackupAction(ActionListener listener) { btnBackup.addActionListener(listener); }
     public void setGenerarReporteAction(ActionListener listener) { btnGenerarReporte.addActionListener(listener); }
     public void setLogoutAction(ActionListener listener) { sidebar.getBtnLogout().addActionListener(listener); }
 }

@@ -9,6 +9,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +23,7 @@ public class BuscadorControllerImpl {
     private final ResultadosBusquedaView view;
     private final VetHeader header;
     private final HomeView homeView;
+    private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
     public BuscadorControllerImpl(BuscadorDAO buscadorDAO, ResultadosBusquedaView view, VetHeader header, HomeView homeView) {
         this.buscadorDAO = buscadorDAO;
@@ -54,14 +56,23 @@ public class BuscadorControllerImpl {
 
         // Actualización de la UI en el EDT
         SwingUtilities.invokeLater(() -> {
-            DefaultTableModel model = view.getTableModel();
+            // OBLIGATORIAMENTE limpiar la tabla antes de insertar nuevos resultados
+            DefaultTableModel model = (DefaultTableModel) view.getTable().getModel();
             model.setRowCount(0);
 
             for (Map<String, Object> row : resultados) {
+                // Formatear fecha antes de insertar
+                String fechaFormateada = "";
+                Object fechaRaw = row.get("fecha_registro");
+                if (fechaRaw != null) {
+                    fechaFormateada = dateFormat.format(fechaRaw);
+                }
+
                 Object[] rowData = {
                         row.get("tipo_entidad"),
                         row.get("nombre_entidad"),
-                        row.get("fecha_registro")
+                        fechaFormateada,
+                        row.get("modificado_por")
                 };
                 model.addRow(rowData);
             }

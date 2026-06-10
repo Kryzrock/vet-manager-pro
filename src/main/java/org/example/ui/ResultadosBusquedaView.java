@@ -32,7 +32,7 @@ public class ResultadosBusquedaView extends JPanel {
         tablePanel.setBorder(BorderFactory.createLineBorder(Color.decode("#E2E8F0"), 1));
 
         // Inicializar tabla con el modelo requerido
-        String[] columnNames = {"Tipo de Entidad", "Nombre / DNI", "Fecha de Registro"};
+        String[] columnNames = {"Tipo de Entidad", "Nombre / DNI", "Fecha de Registro", "Modificado Por"};
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
