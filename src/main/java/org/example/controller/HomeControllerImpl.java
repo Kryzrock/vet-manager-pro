@@ -2,8 +2,10 @@ package org.example.controller;
 
 import org.example.DAO.h2.EmpleadoEncargadoDAOH2Impl;
 import org.example.DAO.h2.MascotaDAOH2impl;
+import org.example.DAO.h2.ReportesDAOH2Impl;
 import org.example.DAO.interfaces.EmpleadoEncargadoDAO;
 import org.example.DAO.interfaces.MascotaDAO;
+import org.example.DAO.interfaces.ReportesDAO;
 import org.example.controller.interfaces.HomeController;
 import org.example.models.Adopcion;
 import org.example.service.interfaces.AdopcionService;
@@ -18,6 +20,7 @@ public class HomeControllerImpl implements HomeController {
     private HomeView view;
     private AdopcionService adopcionService;
     private MascotasControllerImpl mascotasController;
+    private ReportesControllerImpl reportesController;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
@@ -26,6 +29,10 @@ public class HomeControllerImpl implements HomeController {
         // Inicializar controlador de Mascotas
         MascotaDAO mascotaDAO = new MascotaDAOH2impl();
         this.mascotasController = new MascotasControllerImpl(view.getMascotasView(), mascotaDAO);
+
+        // Inicializar controlador de Reportes
+        ReportesDAO reportesDAO = new ReportesDAOH2Impl();
+        this.reportesController = new ReportesControllerImpl(view.getReportesView(), reportesDAO);
 
         // Configurar navegación
         this.view.setHomeAction(e -> this.view.showPanel("Home"));
@@ -36,6 +43,10 @@ public class HomeControllerImpl implements HomeController {
         this.view.setAdoptantesAction(e -> this.view.showPanel("Adoptantes"));
         this.view.setAdopcionesAction(e -> this.view.showPanel("Adopciones"));
         this.view.setEmpleadosAction(e -> this.view.showPanel("Empleados"));
+        this.view.setReportesAction(e -> {
+            this.view.showPanel("Reportes");
+            this.reportesController.cargarMetricasIniciales();
+        });
 
         // Configurar acciones de botones
         this.view.setGenerarReporteAction(e -> generarReporte());

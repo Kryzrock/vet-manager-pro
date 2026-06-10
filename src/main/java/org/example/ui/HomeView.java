@@ -32,6 +32,7 @@ public class HomeView extends JFrame {
     private JButton btnAdoptantes;
     private JButton btnAdopciones;
     private JButton btnEmpleados;
+    private JButton btnReportes;
     
     // Botones de acciones específicas
     private JButton btnGenerarReporte;
@@ -60,6 +61,7 @@ public class HomeView extends JFrame {
         btnAdoptantes = sidebar.addMenuItem("Adoptantes", MaterialDesignA.ACCOUNT_GROUP);
         btnAdopciones = sidebar.addMenuItem("Adopciones", MaterialDesignF.FILE_DOCUMENT);
         btnEmpleados = sidebar.addMenuItem("Empleados", MaterialDesignA.ACCOUNT_COG);
+        btnReportes = sidebar.addMenuItem("Reportes", MaterialDesignC.CHART_BAR);
         add(sidebar, BorderLayout.WEST);
 
         // --- MAIN AREA ---
@@ -82,6 +84,9 @@ public class HomeView extends JFrame {
         mascotasView = new MascotasView();
         contentPanel.add(mascotasView, "Mascotas");
         
+        reportesView = new ReportesView();
+        contentPanel.add(reportesView, "Reportes");
+        
         contentPanel.add(createPlaceholderPanel("Gestión de Adoptantes", MaterialDesignA.ACCOUNT_GROUP), "Adoptantes");
         contentPanel.add(createAdopcionesPanel(), "Adopciones");
         contentPanel.add(createPlaceholderPanel("Gestión de Empleados", MaterialDesignA.ACCOUNT_COG), "Empleados");
@@ -92,6 +97,9 @@ public class HomeView extends JFrame {
 
     private MascotasView mascotasView;
     public MascotasView getMascotasView() { return mascotasView; }
+
+    private ReportesView reportesView;
+    public ReportesView getReportesView() { return reportesView; }
 
     private JPanel createDashboardPanel() {
         JPanel panel = new JPanel(new MigLayout("wrap 4, fillx, insets 0", "[fill, grow]", "[]20[]20[]"));
@@ -208,6 +216,7 @@ public class HomeView extends JFrame {
             case "Adoptantes" -> "Gestión de Adoptantes";
             case "Adopciones" -> "Gestión de Adopciones";
             case "Empleados" -> "Gestión de Personal";
+            case "Reportes" -> "Reportes y Métricas Avanzadas";
             default -> "Sistema";
         };
     }
@@ -217,6 +226,7 @@ public class HomeView extends JFrame {
     public void setAdoptantesAction(ActionListener listener) { btnAdoptantes.addActionListener(listener); }
     public void setAdopcionesAction(ActionListener listener) { btnAdopciones.addActionListener(listener); }
     public void setEmpleadosAction(ActionListener listener) { btnEmpleados.addActionListener(listener); }
+    public void setReportesAction(ActionListener listener) { btnReportes.addActionListener(listener); }
     public void setGenerarReporteAction(ActionListener listener) { btnGenerarReporte.addActionListener(listener); }
     public void setLogoutAction(ActionListener listener) { sidebar.getBtnLogout().addActionListener(listener); }
 }
