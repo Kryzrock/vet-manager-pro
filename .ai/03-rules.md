@@ -26,3 +26,10 @@
 
 ## Anti-Alucinaciones
 - **VetDataTable:** PROHIBIDO instanciar `VetDataTable` pasando arrays de columnas en el constructor. Siempre se debe usar el constructor vacío `new VetDataTable()` y luego inyectar un `DefaultTableModel` con las columnas y datos correspondientes mediante `.setModel()`.
+
+## Definition of Done (DoD)
+Ninguna fase o feature se considera COMPLETADA hasta que cumpla TODOS estos puntos:
+1. El código compila sin errores y cumple estrictamente las reglas de UI (cero pseudo-CSS).
+2. Se han superado las pruebas de integración pertinentes.
+3. Se ha actualizado el Roadmap (.ai/05-roadmap.md) marcando con [x] las tareas exactas.
+4. Documentación: Se DEBE redactar obligatoriamente el changelog de la fase (ej. .ai/changelog-faseX.md). Además, si hubo nuevos aprendizajes, decisiones de diseño o cambios de esquema, se deben actualizar los archivos .ai/03-rules.md, .ai/ui-ux-design-system.md o .ai/04-database-schema.md para reflejarlos.

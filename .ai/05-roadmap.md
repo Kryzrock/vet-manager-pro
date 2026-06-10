@@ -1,8 +1,8 @@
 # Roadmap y Planificación del Proyecto (Sistema de Adopciones)
 
 ## Estado Actual
-- **Fase Activa:** Fase 5 (Lógica de Negocio y Polimorfismo)
-- **Objetivo Principal:** Implementar CRUDs completos con persistencia real y comportamiento polimórfico.
+- **Fase Activa:** Fase 7 (Buscador Global y Backup)
+- **Objetivo Principal:** Implementar funcionalidades transversales de búsqueda y seguridad de datos.
 
 ---
 
@@ -33,9 +33,16 @@
 - [x] Gestión de Adopciones vinculando DAOs reales.
 - [x] Aplicar métodos polimórficos en la lógica de visualización de mascotas.
 
-### [/] Fase 6: Sistema de Reportes Avanzados (EN PROGRESO)
+### [x] Fase 6: Sistema de Reportes Avanzados (COMPLETADA)
 - [x] Backend: ReportesDAO con SQL avanzado y esquema auditado en español.
-- [ ] Interfaz Gráfica de Reportes (Dashboard de Métricas).
+- [x] Interfaz Gráfica de Reportes (Dashboard de Métricas).
+
+### [/] Fase 7: Buscador Global y Backup (EN PROGRESO)
+- [x] Backend: BuscadorDAO con consultas UNION ILIKE.
+- [x] UI: Integración del buscador en VetHeader.
+- [ ] Utilidad de Backup: Exportación de base de datos SQL.
+
+### [ ] Fase 8: Empaquetado y Entrega Final
 - [ ] Pruebas de integración completas.
 - [ ] Generación de JAR ejecutable.
 - [ ] Documentación final de usuario.
@@ -44,5 +51,5 @@
 
 ## 📝 Notas Técnicas y Hallazgos
 - **Hito UI:** Se logró una estética de nivel profesional (9/10) usando FlatLaf y MigLayout.
-- **Deuda Resuelta:** Se eliminaron las alucinaciones tipográficas y se estabilizó el renderizado del Sidebar.
-- **Próximo Paso:** Conectar los `VetMetricCard` a consultas `COUNT(*)` reales de la base de datos.
+- **Definición de Terminado (DoD):** Se establecieron criterios estrictos para el cierre de fases.
+- **Auditoría:** Todas las tablas cuentan ahora con campos de trazabilidad en español.
