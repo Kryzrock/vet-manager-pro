@@ -2,6 +2,7 @@ package org.example.ui;
 
 import net.miginfocom.swing.MigLayout;
 import org.example.ui.components.VetActionToolbar;
+import org.example.ui.components.VetPetForm;
 import org.example.ui.components.VetPetList;
 import org.example.ui.components.VetSearchBar;
 
@@ -18,7 +19,7 @@ public class MascotasMasterDetailView extends JPanel {
     private final VetActionToolbar actionToolbar;
     private final VetSearchBar searchBar;
     private final VetPetList petList;
-    private final JPanel detailPlaceholder;
+    private final VetPetForm petForm;
     private final JPanel historyPlaceholder;
 
     public MascotasMasterDetailView() {
@@ -45,18 +46,9 @@ public class MascotasMasterDetailView extends JPanel {
         masterPanel.add(petList, "grow");
         add(masterPanel, "cell 0 1, grow");
 
-        // 3. Columna Derecha (Detail Placeholder)
-        detailPlaceholder = new JPanel();
-        detailPlaceholder.setBackground(Color.WHITE);
-        detailPlaceholder.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(Color.decode("#E2E8F0"), 1),
-                "Área de Detalles",
-                TitledBorder.LEADING,
-                TitledBorder.TOP,
-                new Font("Inter", Font.BOLD, 14),
-                Color.decode("#0F172A")
-        ));
-        add(detailPlaceholder, "cell 1 1, grow");
+        // 3. Columna Derecha (Detalles - VetPetForm)
+        petForm = new VetPetForm();
+        add(petForm, "cell 1 1, grow");
 
         // 4. Fila Inferior (History Placeholder)
         historyPlaceholder = new JPanel();
@@ -85,8 +77,8 @@ public class MascotasMasterDetailView extends JPanel {
         return petList;
     }
 
-    public JPanel getDetailPlaceholder() {
-        return detailPlaceholder;
+    public VetPetForm getPetForm() {
+        return petForm;
     }
 
     public JPanel getHistoryPlaceholder() {
