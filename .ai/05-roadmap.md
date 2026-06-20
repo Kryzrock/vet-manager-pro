@@ -42,7 +42,13 @@
 - [x] UI: Integración del buscador en VetHeader.
 - [ ] Utilidad de Backup: Exportación de base de datos SQL.
 
-### [ ] Fase 8: Empaquetado y Entrega Final
+### [/] Fase 8: Rediseño UX/UI ABM Mascotas (EN PROGRESO)
+- [x] Diseñar el plan de arquitectura master-detail (`.ai/fase8-arquitectura-abm.md`).
+- [ ] Crear componentes Swing UI (`VetSearchBar`, `VetPetList`, `VetPetForm`, `VetRecommendationPanel`, `VetValidationLabel`, `VetActionToolbar`, `VetHistoryTable`).
+- [ ] Implementar polimorfismo para recomendaciones dinámicas (`Recomendacion` -> `RecomendacionPerro`, `RecomendacionGato`, etc.).
+- [ ] Integración en controlador y validación inline.
+
+### [ ] Fase Final: Empaquetado y Entrega
 - [ ] Pruebas de integración completas.
 - [ ] Generación de JAR ejecutable.
 - [ ] Documentación final de usuario.

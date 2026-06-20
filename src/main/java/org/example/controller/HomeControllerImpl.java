@@ -27,8 +27,6 @@ public class HomeControllerImpl implements HomeController {
     private AdopcionService adopcionService;
     private MascotasControllerImpl mascotasController;
     private ReportesControllerImpl reportesController;
-    private BuscadorControllerImpl buscadorController;
-    private BackupControllerImpl backupController;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
@@ -46,13 +44,13 @@ public class HomeControllerImpl implements HomeController {
         BuscadorDAO buscadorDAO = new BuscadorDAOH2Impl();
         ResultadosBusquedaView busquedaView = new ResultadosBusquedaView();
         this.view.addContentPanel(busquedaView, "BUSQUEDA");
-        this.buscadorController = new BuscadorControllerImpl(buscadorDAO, busquedaView, view.getHeader(), view);
+        new BuscadorControllerImpl(buscadorDAO, busquedaView, view.getHeader(), view);
 
         // Inicializar controlador de Backup y Sistema
         BackupDAO backupDAO = new BackupDAOH2Impl();
         BackupView backupView = new BackupView();
         this.view.addContentPanel(backupView, "BACKUP");
-        this.backupController = new BackupControllerImpl(backupDAO, backupView);
+        new BackupControllerImpl(backupDAO, backupView);
 
         // Configurar navegación
         this.view.setHomeAction(e -> this.view.showPanel("Home"));
