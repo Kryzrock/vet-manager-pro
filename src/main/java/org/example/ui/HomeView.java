@@ -222,7 +222,7 @@ public class HomeView extends JFrame {
     private String getSectionTitle(String name) {
         return switch (name) {
             case "Home" -> "Resumen General";
-            case "Mascotas" -> "Gestión de Mascotas";
+            case "Mascotas", "MASCOTAS" -> "Gestión de Mascotas";
             case "Adoptantes" -> "Gestión de Adoptantes";
             case "Adopciones" -> "Gestión de Adopciones";
             case "Empleados" -> "Gestión de Personal";

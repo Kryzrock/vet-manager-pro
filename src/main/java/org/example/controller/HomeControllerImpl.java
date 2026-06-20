@@ -16,6 +16,7 @@ import org.example.service.interfaces.AdopcionService;
 import org.example.ui.BackupView;
 import org.example.ui.HomeView;
 import org.example.ui.LoginView;
+import org.example.ui.MascotasMasterDetailView;
 import org.example.ui.ResultadosBusquedaView;
 
 import javax.swing.*;
@@ -32,9 +33,13 @@ public class HomeControllerImpl implements HomeController {
         this.view = view;
         this.adopcionService = adopcionService;
         
-        // Inicializar controlador de Mascotas
+        // Inicializar controlador de Mascotas (viejo)
         MascotaDAO mascotaDAO = new MascotaDAOH2impl();
         this.mascotasController = new MascotasControllerImpl(view.getMascotasView(), mascotaDAO);
+
+        // Registrar nueva vista Master-Detail en el CardLayout
+        MascotasMasterDetailView masterDetailView = new MascotasMasterDetailView();
+        this.view.addContentPanel(masterDetailView, "MASCOTAS");
 
         // Inicializar controlador de Reportes
         ReportesDAO reportesDAO = new ReportesDAOH2Impl();
@@ -55,8 +60,7 @@ public class HomeControllerImpl implements HomeController {
         // Configurar navegación
         this.view.setHomeAction(e -> this.view.showPanel("Home"));
         this.view.setMascotasAction(e -> {
-            this.view.showPanel("Mascotas");
-            this.mascotasController.cargarTabla();
+            this.view.showPanel("MASCOTAS");
         });
         this.view.setAdoptantesAction(e -> this.view.showPanel("Adoptantes"));
         this.view.setAdopcionesAction(e -> this.view.showPanel("Adopciones"));
