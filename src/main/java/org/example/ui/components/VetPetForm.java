@@ -65,10 +65,10 @@ public class VetPetForm extends JPanel {
         datePicker.setBackground(Color.WHITE);
 
         // Agregar campos a Datos Básicos
-        addLabelAndField(pnlDatosBasicos, "Nombre", txtNombre, 0);
-        addLabelAndField(pnlDatosBasicos, "Especie", cbEspecie, 1);
-        addLabelAndField(pnlDatosBasicos, "Raza", txtRaza, 2);
-        addLabelAndField(pnlDatosBasicos, "Fecha de Nacimiento", datePicker, 3);
+        pnlDatosBasicos.add(createFieldGroup("Nombre", txtNombre, "nombre"), "growx");
+        pnlDatosBasicos.add(createFieldGroup("Especie", cbEspecie, "especie"), "growx, wrap");
+        pnlDatosBasicos.add(createFieldGroup("Raza", txtRaza, "raza"), "growx");
+        pnlDatosBasicos.add(createFieldGroup("Fecha de Nacimiento", datePicker, "fecha"), "growx, wrap");
 
         add(pnlDatosBasicos, "wrap");
 
@@ -80,8 +80,8 @@ public class VetPetForm extends JPanel {
         txtPeso = createStyledTextField("Peso en Kg");
         cbEstado = new JComboBox<>(new String[]{"Disponible", "Adoptado"});
 
-        addLabelAndField(pnlDatosFisicos, "Peso (Kg)", txtPeso, 0);
-        addLabelAndField(pnlDatosFisicos, "Estado", cbEstado, 1);
+        pnlDatosFisicos.add(createFieldGroup("Peso (Kg)", txtPeso, "peso"), "growx");
+        pnlDatosFisicos.add(createFieldGroup("Estado", cbEstado, "estado"), "growx, wrap");
 
         add(pnlDatosFisicos, "wrap");
 
@@ -137,17 +137,45 @@ public class VetPetForm extends JPanel {
         }
     }
 
-    private void addLabelAndField(JPanel panel, String labelText, JComponent field, int positionIndex) {
+    private final java.util.Map<String, JLabel> errorLabels = new java.util.HashMap<>();
+
+    private JComponent createFieldGroup(String labelText, JComponent field, String fieldId) {
+        JPanel group = new JPanel(new MigLayout("insets 0, fillx, wrap 1", "[fill, grow]", "[]2[]2[]"));
+        group.setOpaque(false);
+
         JLabel label = new JLabel(labelText);
         label.setFont(new Font("Inter", Font.PLAIN, 12));
         label.setForeground(Color.decode("#64748B")); // Slate-500
+        group.add(label);
 
-        // Calcular posición en rejilla de 2 columnas
-        int col = positionIndex % 2;
-        int row = (positionIndex / 2) * 2;
+        group.add(field);
 
-        panel.add(label, "cell " + col + " " + row + ", gapbottom 2");
-        panel.add(field, "cell " + col + " " + (row + 1) + ", growx");
+        JLabel errorLabel = new JLabel(" ");
+        errorLabel.setFont(new Font("Inter", Font.PLAIN, 11));
+        errorLabel.setForeground(Color.decode("#EF4444")); // Rose-500 / Danger
+        errorLabel.setVisible(false);
+        errorLabels.put(fieldId, errorLabel);
+        group.add(errorLabel);
+
+        return group;
+    }
+
+    public void showFieldError(String fieldId, String msg) {
+        JLabel err = errorLabels.get(fieldId);
+        if (err != null) {
+            err.setText(msg);
+            err.setVisible(true);
+            revalidate();
+            repaint();
+        }
+    }
+
+    public void clearErrors() {
+        for (JLabel err : errorLabels.values()) {
+            err.setVisible(false);
+        }
+        revalidate();
+        repaint();
     }
 
     private JTextField createStyledTextField(String placeholder) {

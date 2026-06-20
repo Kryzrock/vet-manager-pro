@@ -8,7 +8,6 @@ import org.example.ui.components.VetPetList;
 import org.example.ui.components.VetSearchBar;
 
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
 import java.awt.*;
 
 /**

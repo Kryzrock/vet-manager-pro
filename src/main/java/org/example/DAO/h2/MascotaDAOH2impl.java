@@ -3,6 +3,7 @@ import org.example.DAO.interfaces.MascotaDAO;
 import org.example.models.Mascotas.Gato;
 import org.example.models.Mascotas.Mascota;
 import org.example.models.Mascotas.Perro;
+import org.example.models.Mascotas.Ave;
 
 import java.sql.*;
 import java.util.List;
@@ -119,6 +120,8 @@ public class MascotaDAOH2impl implements MascotaDAO {
             return new Gato(id, nombre, raza, fechaNacimiento, peso);
         } else if ("Perro".equalsIgnoreCase(tipoMascota)) {
             return new Perro(id, nombre, raza, fechaNacimiento, peso);
+        } else if ("Ave".equalsIgnoreCase(tipoMascota)) {
+            return new Ave(id, nombre, raza, fechaNacimiento, peso);
         } else {
             throw new IllegalArgumentException("Tipo de mascota desconocido: " + tipoMascota);
         }

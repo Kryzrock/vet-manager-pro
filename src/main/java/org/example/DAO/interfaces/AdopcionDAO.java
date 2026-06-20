@@ -9,5 +9,6 @@ public interface AdopcionDAO {
     public List<Adopcion> obtenerAdopciones();
     public Adopcion obtenerAdopcionPorId(int id);
     public boolean estaMascotaAdoptada(int mascotaId);
+    public List<Adopcion> buscarPorMascotaId(int mascotaId);
 
 }

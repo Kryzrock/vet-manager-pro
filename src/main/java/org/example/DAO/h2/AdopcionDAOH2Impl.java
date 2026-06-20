@@ -103,4 +103,29 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
         }
         return false;
     }
+
+    @Override
+    public List<Adopcion> buscarPorMascotaId(int mascotaId) {
+        List<Adopcion> list = new ArrayList<>();
+        String sql = "SELECT * FROM adopcion WHERE mascota_id = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setInt(1, mascotaId);
+            try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                while (resultSet.next()) {
+                    Mascota mascota = this.mascotaDAO.obtenerMascotaPorDNI(resultSet.getInt("mascota_id"));
+                    EmpleadoEncargado empleado = this.empleadoEncargadoDAO.obtenerEmpleadoEncargadoPorDNI(resultSet.getInt("empleado_id"));
+                    Adoptante adoptante = this.adoptanteDAO.obtenerAdoptantePorDNI(resultSet.getInt("adoptante_id"));
+                    if (mascota != null && empleado != null && adoptante != null) {
+                        Adopcion adopcion = new Adopcion(mascota, empleado, adoptante);
+                        adopcion.setId(resultSet.getInt("id"));
+                        list.add(adopcion);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al buscar adopciones por mascota ID", e);
+        }
+        return list;
+    }
 }

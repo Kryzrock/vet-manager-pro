@@ -18,6 +18,10 @@ import org.example.ui.HomeView;
 import org.example.ui.LoginView;
 import org.example.ui.MascotasMasterDetailView;
 import org.example.ui.ResultadosBusquedaView;
+import org.example.DAO.interfaces.AdoptanteDAO;
+import org.example.DAO.h2.AdoptanteDAOH2Impl;
+import org.example.DAO.interfaces.AdopcionDAO;
+import org.example.DAO.h2.AdopcionDAOH2Impl;
 
 import javax.swing.*;
 
@@ -26,20 +30,22 @@ import java.io.File;
 public class HomeControllerImpl implements HomeController {
     private HomeView view;
     private AdopcionService adopcionService;
-    private MascotasControllerImpl mascotasController;
     private ReportesControllerImpl reportesController;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
         this.adopcionService = adopcionService;
         
-        // Inicializar controlador de Mascotas (viejo)
-        MascotaDAO mascotaDAO = new MascotaDAOH2impl();
-        this.mascotasController = new MascotasControllerImpl(view.getMascotasView(), mascotaDAO);
-
         // Registrar nueva vista Master-Detail en el CardLayout
         MascotasMasterDetailView masterDetailView = new MascotasMasterDetailView();
         this.view.addContentPanel(masterDetailView, "MASCOTAS");
+
+        // Inicializar controlador de Mascotas Master-Detail
+        MascotaDAO mascotaDAO = new MascotaDAOH2impl();
+        AdoptanteDAO adoptanteDAO = new AdoptanteDAOH2Impl();
+        EmpleadoEncargadoDAO empleadoDAO = new EmpleadoEncargadoDAOH2Impl();
+        AdopcionDAO adopcionDAO = new AdopcionDAOH2Impl(adoptanteDAO, empleadoDAO, mascotaDAO);
+        new MascotasMasterDetailControllerImpl(mascotaDAO, adopcionDAO, masterDetailView);
 
         // Inicializar controlador de Reportes
         ReportesDAO reportesDAO = new ReportesDAOH2Impl();
