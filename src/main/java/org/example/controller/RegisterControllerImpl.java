@@ -15,7 +15,7 @@ public class RegisterControllerImpl implements RegistrerController {
         this.registerView = registerView;
         this.empleadoEncargadoDAO = empleadoEncargadoDAO;
 
-        registerView.setRegistrarAction(e -> registrar());
+        registerView.getBtnRegistrar().addActionListener(e -> registrar());
     }
 
     @Override

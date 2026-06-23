@@ -65,7 +65,7 @@ public class RegisterView extends JDialog {
         btnRegistrar.setFocusPainted(false);
         btnRegistrar.setFont(new Font("Inter", Font.BOLD, 14));
         btnRegistrar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        contentPanel.add(btnRegistrar, "h 45!");
+        contentPanel.add(btnRegistrar, "h 45!, span, growx");
     }
 
     public String getNombre(){ return txtnombre.getText(); }
@@ -82,6 +82,8 @@ public class RegisterView extends JDialog {
             return 0;
         }
     }
+
+    public JButton getBtnRegistrar() { return btnRegistrar; }
 
     public void setRegistrarAction(ActionListener listener){btnRegistrar.addActionListener(listener);}
 
