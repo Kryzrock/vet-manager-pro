@@ -37,6 +37,26 @@ public class ReportesControllerImpl {
         });
     }
 
+    private Object getCaseInsensitiveValue(Map<String, Object> map, String key) {
+        if (map.containsKey(key)) {
+            return map.get(key);
+        }
+        String upperKey = key.toUpperCase();
+        if (map.containsKey(upperKey)) {
+            return map.get(upperKey);
+        }
+        String lowerKey = key.toLowerCase();
+        if (map.containsKey(lowerKey)) {
+            return map.get(lowerKey);
+        }
+        for (Map.Entry<String, Object> entry : map.entrySet()) {
+            if (entry.getKey().equalsIgnoreCase(key)) {
+                return entry.getValue();
+            }
+        }
+        return null;
+    }
+
     private void poblarTabla(JTable tabla, List<Map<String, Object>> datos) {
         DefaultTableModel model = (DefaultTableModel) tabla.getModel();
         model.setRowCount(0);
@@ -47,7 +67,8 @@ public class ReportesControllerImpl {
                 String columnName = model.getColumnName(i);
                 // Mapeo flexible basado en etiquetas SQL de ReportesDAOH2Impl
                 String key = columnName.equals("Total Adopciones") ? "Total" : columnName;
-                rowData[i] = fila.getOrDefault(key, "");
+                Object value = getCaseInsensitiveValue(fila, key);
+                rowData[i] = value != null ? value : "";
             }
             model.addRow(rowData);
         }
@@ -82,8 +103,9 @@ public class ReportesControllerImpl {
             // 1. Calcular y poblar Top Mascotas (limite a 3)
             Map<String, Integer> mascotaMap = new HashMap<>();
             for (Map<String, Object> r : resultados) {
-                String name = (String) r.get("Mascota");
-                if (name != null) {
+                Object val = getCaseInsensitiveValue(r, "Mascota");
+                if (val != null) {
+                    String name = val.toString();
                     mascotaMap.put(name, mascotaMap.getOrDefault(name, 0) + 1);
                 }
             }
@@ -99,8 +121,9 @@ public class ReportesControllerImpl {
             // 2. Calcular y poblar Top Empleados
             Map<String, Integer> empleadoMap = new HashMap<>();
             for (Map<String, Object> r : resultados) {
-                String name = (String) r.get("Empleado");
-                if (name != null) {
+                Object val = getCaseInsensitiveValue(r, "Empleado");
+                if (val != null) {
+                    String name = val.toString();
                     empleadoMap.put(name, empleadoMap.getOrDefault(name, 0) + 1);
                 }
             }
@@ -113,8 +136,9 @@ public class ReportesControllerImpl {
             // 3. Calcular y poblar Adopciones por Especie
             Map<String, Integer> especieMap = new HashMap<>();
             for (Map<String, Object> r : resultados) {
-                String name = (String) r.get("Especie");
-                if (name != null) {
+                Object val = getCaseInsensitiveValue(r, "Especie");
+                if (val != null) {
+                    String name = val.toString();
                     especieMap.put(name, especieMap.getOrDefault(name, 0) + 1);
                 }
             }
