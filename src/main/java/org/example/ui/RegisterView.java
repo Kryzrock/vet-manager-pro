@@ -16,7 +16,6 @@ public class RegisterView extends JDialog {
 
     public RegisterView(JFrame parent) {
         super(parent, "Registro de Empleado", true);
-        setSize(450, 520);
         setLocationRelativeTo(parent);
         setResizable(false);
 
@@ -66,6 +65,10 @@ public class RegisterView extends JDialog {
         btnRegistrar.setFont(new Font("Inter", Font.BOLD, 14));
         btnRegistrar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         contentPanel.add(btnRegistrar, "h 45!, span, growx");
+
+        // --- LA MAGIA ACÁ ---
+        this.pack(); // Calcula el tamaño exacto para que todo entre perfecto
+        setLocationRelativeTo(parent); // Lo volvemos a centrar ahora que tiene el tamaño real
     }
 
     public String getNombre(){ return txtnombre.getText(); }

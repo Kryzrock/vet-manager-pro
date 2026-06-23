@@ -18,10 +18,9 @@ public class VetActionToolbar extends JPanel {
 
     private final JButton btnNuevaMascota;
     private final JButton btnExportar;
-    private final JButton btnReporte;
 
     public VetActionToolbar() {
-        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[grow][]12[]12[]", "center"));
+        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[grow][]12[]", "center"));
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.decode("#E2E8F0"))); // Borde inferior Slate-200
 
@@ -46,14 +45,9 @@ public class VetActionToolbar extends JPanel {
         btnExportar = new JButton("Exportar", FontIcon.of(MaterialDesignD.DOWNLOAD, 16, Color.decode("#64748B")));
         styleSecondaryButton(btnExportar);
 
-        // Botón Reporte (Estilo Secundario: White bg, Slate-200 border, dark text)
-        btnReporte = new JButton("Reporte", FontIcon.of(MaterialDesignC.CHART_BAR, 16, Color.decode("#64748B")));
-        styleSecondaryButton(btnReporte);
-
         add(lblTitle, "left");
         add(btnNuevaMascota);
         add(btnExportar);
-        add(btnReporte);
     }
 
     private void styleSecondaryButton(JButton button) {
@@ -77,12 +71,7 @@ public class VetActionToolbar extends JPanel {
         btnExportar.addActionListener(listener);
     }
 
-    public void setReporteAction(ActionListener listener) {
-        btnReporte.addActionListener(listener);
-    }
-
     // Getters de los botones si son necesarios
     public JButton getBtnNuevaMascota() { return btnNuevaMascota; }
     public JButton getBtnExportar() { return btnExportar; }
-    public JButton getBtnReporte() { return btnReporte; }
 }

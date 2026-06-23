@@ -46,9 +46,15 @@ public class MascotasMasterDetailView extends JPanel {
         masterPanel.add(petList, "grow");
         add(masterPanel, "cell 0 1, grow");
 
-        // 3. Columna Derecha (Detalles - VetPetForm)
+        // 3. Columna Derecha (Detalles - VetPetForm) envuelta en JScrollPane sin bordes
         petForm = new VetPetForm();
-        add(petForm, "cell 1 1, grow");
+        JScrollPane detailScrollPane = new JScrollPane(petForm);
+        detailScrollPane.setBorder(BorderFactory.createEmptyBorder());
+        detailScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        detailScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        detailScrollPane.setOpaque(false);
+        detailScrollPane.getViewport().setOpaque(false);
+        add(detailScrollPane, "cell 1 1, grow");
 
         // 4. Fila Inferior (Historial de Adopciones)
         historyTable = new VetHistoryTable();

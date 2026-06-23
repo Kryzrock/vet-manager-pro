@@ -6,7 +6,7 @@ import org.kordamp.ikonli.materialdesign2.MaterialDesignA;
 import org.kordamp.ikonli.swing.FontIcon;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
+/*import javax.swing.border.EmptyBorder; */
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -20,6 +20,7 @@ public class LoginView extends JFrame {
     private JPasswordField password;
     private JButton login;
     private JButton register;
+    private JLabel lblIlustracion;
 
     public LoginView() {
         initWindow();
@@ -112,21 +113,26 @@ public class LoginView extends JFrame {
 
         // COLUMNA DERECHA (Hero Panel)
         JPanel rightPanel = new JPanel(new MigLayout("wrap, fill, insets 40", "[center]", "[center]"));
-        rightPanel.setBackground(Color.decode("#0F172A"));
+        rightPanel.setBackground(Color.decode("#A5C1B0"));
+
+        lblIlustracion = new JLabel();
 
         JLabel heroTitle = new JLabel("<html><center>Transformando la<br>gestión veterinaria</center></html>");
         heroTitle.setFont(new Font("Inter", Font.BOLD, 28));
-        heroTitle.setForeground(Color.WHITE);
+        heroTitle.setForeground(Color.decode("#333333"));
         
         JLabel heroSubtitle = new JLabel("<html><center>La plataforma SaaS líder para el cuidado de tus pacientes.<br>Accede a herramientas de diagnóstico, historial clínico y más.</center></html>");
         heroSubtitle.setFont(new Font("Inter", Font.PLAIN, 14));
-        heroSubtitle.setForeground(Color.decode("#94A3B8"));
+        heroSubtitle.setForeground(Color.decode("#333333"));
 
+        rightPanel.add(lblIlustracion, "gapbottom 20");
         rightPanel.add(heroTitle, "gapbottom 15");
         rightPanel.add(heroSubtitle, "");
 
         add(rightPanel, "cell 1 0, grow");
     }
+
+    public JLabel getLblIlustracion() { return lblIlustracion; }
 
     public String getUsername() { return username.getText(); }
     public String getPassword() { return new String(password.getPassword()); }

@@ -1,8 +1,8 @@
 # Roadmap y Planificación del Proyecto (Sistema de Adopciones)
 
 ## Estado Actual
-- **Fase Activa:** Fase 7 (Buscador Global y Backup)
-- **Objetivo Principal:** Implementar funcionalidades transversales de búsqueda y seguridad de datos.
+- **Fase Activa:** Concluida (Fase Final)
+- **Objetivo Principal:** Ajustes finales de UI/UX, empaquetado Fat JAR y generación de documentación técnica.
 
 ---
 
@@ -48,10 +48,10 @@
 - [x] Implementar polimorfismo para recomendaciones dinámicas (`Recomendacion` -> `RecomendacionPerro`, `RecomendacionGato`, etc.).
 - [x] Integración en controlador y validación inline.
 
-### [ ] Fase Final: Empaquetado y Entrega
-- [ ] Pruebas de integración completas.
-- [ ] Generación de JAR ejecutable.
-- [ ] Documentación final de usuario.
+### [x] Fase Final: Empaquetado y Entrega (COMPLETADA)
+- [x] Pruebas de integración completas.
+- [x] Generación de JAR ejecutable.
+- [x] Documentación final de usuario.
 
 ---
 
