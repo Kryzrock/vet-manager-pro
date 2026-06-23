@@ -1,5 +1,5 @@
 package org.example.DAO.interfaces;
 
 public interface BackupDAO {
-    void generarBackupSQL();
+    void generarBackupSQL(String destPath);
 }

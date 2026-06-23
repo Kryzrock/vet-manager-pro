@@ -43,6 +43,7 @@ public class LoginControllerImpl implements LoginController {
             loginView.cerrar();
 
             HomeView menu = new HomeView();
+            menu.getHeader().setUsuarioLogueado(empleado.getNombre());
             
             // Inicialización de DAOs y Servicios para Adopción
             AdoptanteDAO adoptanteDAO = new AdoptanteDAOH2Impl();

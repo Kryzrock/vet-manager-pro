@@ -23,11 +23,11 @@ public class MascotasMasterDetailView extends JPanel {
     private final VetHistoryTable historyTable;
 
     public MascotasMasterDetailView() {
-        // Layout Principal: Fila 0 (Toolbar), Fila 1 (Columna Izquierda / Columna Derecha), Fila 2 (Historial)
+        // Layout Principal: Fila 0 (Toolbar), Fila 1 (Columna Izquierda / Columna Derecha)
         setLayout(new MigLayout(
                 "fill, insets 20 24 24 24, gap 16", 
                 "[320!]16[grow, fill]", 
-                "[]12[grow, fill]16[200!]"
+                "[]12[grow, fill]"
         ));
         setBackground(Color.decode("#F8FAFC")); // Surface Slate-50 background
 
@@ -46,19 +46,23 @@ public class MascotasMasterDetailView extends JPanel {
         masterPanel.add(petList, "grow");
         add(masterPanel, "cell 0 1, grow");
 
-        // 3. Columna Derecha (Detalles - VetPetForm) envuelta en JScrollPane sin bordes
+        // 3. Columna Derecha (Panel contenedor con scroll que integra Detalle e Historial)
         petForm = new VetPetForm();
-        JScrollPane detailScrollPane = new JScrollPane(petForm);
+        historyTable = new VetHistoryTable();
+
+        JPanel detailContainer = new JPanel(new MigLayout("wrap 1, fillx, insets 0", "[fill]"));
+        detailContainer.setOpaque(false);
+        detailContainer.add(petForm, "growx");
+        detailContainer.add(historyTable, "growx, gaptotop 16");
+
+        JScrollPane detailScrollPane = new JScrollPane(detailContainer);
         detailScrollPane.setBorder(BorderFactory.createEmptyBorder());
         detailScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         detailScrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         detailScrollPane.setOpaque(false);
         detailScrollPane.getViewport().setOpaque(false);
-        add(detailScrollPane, "cell 1 1, grow");
 
-        // 4. Fila Inferior (Historial de Adopciones)
-        historyTable = new VetHistoryTable();
-        add(historyTable, "cell 0 2 2 1, grow");
+        add(detailScrollPane, "cell 1 1, grow");
     }
 
     // Getters para vinculación en el controlador

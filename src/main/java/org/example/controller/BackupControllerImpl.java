@@ -20,17 +20,27 @@ public class BackupControllerImpl {
     }
 
     private void ejecutarBackup() {
-        try {
-            backupDAO.generarBackupSQL();
-            JOptionPane.showMessageDialog(view, 
-                "El archivo 'backup_veterinaria.sql' se generó correctamente en el directorio raíz.", 
-                "Backup Exitoso", 
-                JOptionPane.INFORMATION_MESSAGE);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(view, 
-                "Error al generar el backup: " + e.getMessage(), 
-                "Error de Sistema", 
-                JOptionPane.ERROR_MESSAGE);
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Guardar Backup SQL");
+        fileChooser.setSelectedFile(new java.io.File("backup_veterinaria.sql"));
+
+        int userSelection = fileChooser.showSaveDialog(view);
+
+        if (userSelection == JFileChooser.APPROVE_OPTION) {
+            java.io.File fileToSave = fileChooser.getSelectedFile();
+            String destPath = fileToSave.getAbsolutePath();
+            try {
+                backupDAO.generarBackupSQL(destPath);
+                JOptionPane.showMessageDialog(view, 
+                    "El archivo de backup se generó correctamente en:\n" + destPath, 
+                    "Backup Exitoso", 
+                    JOptionPane.INFORMATION_MESSAGE);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(view, 
+                    "Error al generar el backup: " + e.getMessage(), 
+                    "Error de Sistema", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 }

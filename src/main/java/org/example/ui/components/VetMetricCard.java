@@ -13,6 +13,8 @@ import java.awt.*;
  */
 public class VetMetricCard extends JPanel {
 
+    private final JLabel lblValue;
+
     public VetMetricCard(String title, String value, Ikon iconCode, Color iconColor) {
         setLayout(new MigLayout("insets 16", "[fill, grow][]", "[]4[]"));
         
@@ -23,7 +25,7 @@ public class VetMetricCard extends JPanel {
         lblTitle.setFont(new Font("Inter", Font.PLAIN, 13));
         lblTitle.setForeground(new Color(100, 116, 139)); // Slate-500
 
-        JLabel lblValue = new JLabel(value);
+        lblValue = new JLabel(value);
         lblValue.setFont(new Font("Inter", Font.BOLD, 24));
         lblValue.setForeground(new Color(15, 23, 42)); // Slate-900
 
@@ -33,5 +35,9 @@ public class VetMetricCard extends JPanel {
         add(lblTitle);
         add(lblIcon, "spany 2, right, center");
         add(lblValue, "newline");
+    }
+
+    public void setValue(String value) {
+        lblValue.setText(value);
     }
 }

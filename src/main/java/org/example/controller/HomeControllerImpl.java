@@ -31,21 +31,27 @@ public class HomeControllerImpl implements HomeController {
     private HomeView view;
     private AdopcionService adopcionService;
     private ReportesControllerImpl reportesController;
+    
+    private final MascotaDAO mascotaDAO;
+    private final AdopcionDAO adopcionDAO;
+    private final EmpleadoEncargadoDAO empleadoDAO;
 
     public HomeControllerImpl(HomeView view, AdopcionService adopcionService) {
         this.view = view;
         this.adopcionService = adopcionService;
+
+        // Inicializar DAOs
+        this.mascotaDAO = new MascotaDAOH2impl();
+        AdoptanteDAO adoptanteDAO = new AdoptanteDAOH2Impl();
+        this.empleadoDAO = new EmpleadoEncargadoDAOH2Impl();
+        this.adopcionDAO = new AdopcionDAOH2Impl(adoptanteDAO, this.empleadoDAO, this.mascotaDAO);
         
         // Registrar nueva vista Master-Detail en el CardLayout
         MascotasMasterDetailView masterDetailView = new MascotasMasterDetailView();
         this.view.addContentPanel(masterDetailView, "MASCOTAS");
 
         // Inicializar controlador de Mascotas Master-Detail
-        MascotaDAO mascotaDAO = new MascotaDAOH2impl();
-        AdoptanteDAO adoptanteDAO = new AdoptanteDAOH2Impl();
-        EmpleadoEncargadoDAO empleadoDAO = new EmpleadoEncargadoDAOH2Impl();
-        AdopcionDAO adopcionDAO = new AdopcionDAOH2Impl(adoptanteDAO, empleadoDAO, mascotaDAO);
-        new MascotasMasterDetailControllerImpl(mascotaDAO, adopcionDAO, masterDetailView);
+        new MascotasMasterDetailControllerImpl(this.mascotaDAO, this.adopcionDAO, masterDetailView);
 
         // Inicializar controlador de Reportes
         ReportesDAO reportesDAO = new ReportesDAOH2Impl();
@@ -64,7 +70,10 @@ public class HomeControllerImpl implements HomeController {
         new BackupControllerImpl(backupDAO, backupView);
 
         // Configurar navegación
-        this.view.setHomeAction(e -> this.view.showPanel("Home"));
+        this.view.setHomeAction(e -> {
+            this.view.showPanel("Home");
+            actualizarMetricasDashboard();
+        });
         this.view.setMascotasAction(e -> {
             this.view.showPanel("MASCOTAS");
         });
@@ -80,6 +89,9 @@ public class HomeControllerImpl implements HomeController {
         // Configurar acciones de botones
         this.view.setGenerarReporteAction(e -> generarReporte());
         this.view.setLogoutAction(e -> cerrarSesion());
+
+        // Cargar métricas iniciales
+        actualizarMetricasDashboard();
     }
 
     private void cerrarSesion() {
@@ -125,5 +137,21 @@ public class HomeControllerImpl implements HomeController {
     @Override
     public void cerrarAdopcion() {
 
+    }
+
+    private void actualizarMetricasDashboard() {
+        SwingUtilities.invokeLater(() -> {
+            try {
+                int totalMascotas = mascotaDAO.count();
+                int totalAdopciones = adopcionDAO.count();
+                int totalEmpleados = empleadoDAO.count();
+
+                view.setTotalMascotas(totalMascotas);
+                view.setTotalAdopciones(totalAdopciones);
+                view.setTotalEmpleados(totalEmpleados);
+            } catch (Exception e) {
+                System.err.println("Error al actualizar métricas del dashboard: " + e.getMessage());
+            }
+        });
     }
 }

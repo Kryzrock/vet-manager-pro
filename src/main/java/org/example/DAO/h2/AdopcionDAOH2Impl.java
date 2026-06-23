@@ -128,4 +128,19 @@ public class AdopcionDAOH2Impl implements AdopcionDAO {
         }
         return list;
     }
+
+    @Override
+    public int count() {
+        String query = "SELECT COUNT(*) FROM adopcion";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al contar adopciones", e);
+        }
+        return 0;
+    }
 }

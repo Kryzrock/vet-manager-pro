@@ -25,6 +25,11 @@ public class HomeView extends JFrame {
     // Componentes V2
     private VetSidebar sidebar;
     private VetHeader header;
+
+    // Tarjetas del Dashboard
+    private VetMetricCard cardMascotas;
+    private VetMetricCard cardAdopciones;
+    private VetMetricCard cardEmpleados;
     
     // Botones del Sidebar (Gestionados por VetSidebar)
     private JButton btnHome;
@@ -104,14 +109,17 @@ public class HomeView extends JFrame {
     public ReportesView getReportesView() { return reportesView; }
 
     private JPanel createDashboardPanel() {
-        JPanel panel = new JPanel(new MigLayout("wrap 4, fillx, insets 0", "[fill, grow]", "[]20[]20[]"));
+        JPanel panel = new JPanel(new MigLayout("wrap 3, fillx, insets 0", "[fill, grow]", "[]20[]"));
         panel.setOpaque(false);
 
-        // FILA 1: MÉTRICAS (VetMetricCard)
-        panel.add(new VetMetricCard("Total Mascotas", "128", MaterialDesignC.CAT, new Color(14, 165, 233)));
-        panel.add(new VetMetricCard("Adopciones", "45", MaterialDesignF.FILE_CHECK, new Color(16, 185, 129)));
-        panel.add(new VetMetricCard("Adoptantes", "89", MaterialDesignA.ACCOUNT_HEART, new Color(244, 63, 94)));
-        panel.add(new VetMetricCard("Consultas Hoy", "12", MaterialDesignS.STETHOSCOPE, new Color(245, 158, 11)));
+        // FILA 1: MÉTRICAS REALES
+        cardMascotas = new VetMetricCard("Total Mascotas", "0", MaterialDesignC.CAT, Color.decode("#0EA5E9"));
+        cardAdopciones = new VetMetricCard("Total Adopciones", "0", MaterialDesignF.FILE_CHECK, Color.decode("#10B981"));
+        cardEmpleados = new VetMetricCard("Total Empleados", "0", MaterialDesignA.ACCOUNT_COG, Color.decode("#6366F1"));
+
+        panel.add(cardMascotas);
+        panel.add(cardAdopciones);
+        panel.add(cardEmpleados);
 
         // FILA 2: ACTIVIDAD Y CONSULTAS
         JPanel row2 = new JPanel(new MigLayout("fill, insets 0", "[grow 65][grow 35]", "fill"));
@@ -127,17 +135,7 @@ public class HomeView extends JFrame {
         upcomingConsults.add(new JLabel("Sin citas programadas."), "center, gaptop 40");
         row2.add(upcomingConsults, "grow");
 
-        panel.add(row2, "span 4, growx, h 350!");
-
-        // FILA 3: ALERTAS CRÍTICAS
-        JPanel alertsPanel = new JPanel(new MigLayout("fill, insets 0", "[grow][grow][grow]", "fill"));
-        alertsPanel.setOpaque(false);
-
-        alertsPanel.add(createAlertItem("Vacunas Pendientes (5)", new Color(244, 63, 94)));
-        alertsPanel.add(createAlertItem("Revisiones Post-Adopción (3)", new Color(245, 158, 11)));
-        alertsPanel.add(createAlertItem("Stock Bajo: Desparasitantes", new Color(14, 165, 233)));
-
-        panel.add(alertsPanel, "span 4, growx");
+        panel.add(row2, "span 3, growx, h 350!");
 
         return panel;
     }
@@ -231,6 +229,18 @@ public class HomeView extends JFrame {
             case "BACKUP" -> "Respaldo y Seguridad de Datos";
             default -> "Sistema";
         };
+    }
+
+    public void setTotalMascotas(int value) {
+        cardMascotas.setValue(String.valueOf(value));
+    }
+
+    public void setTotalAdopciones(int value) {
+        cardAdopciones.setValue(String.valueOf(value));
+    }
+
+    public void setTotalEmpleados(int value) {
+        cardEmpleados.setValue(String.valueOf(value));
     }
 
     public void setHomeAction(ActionListener listener) { btnHome.addActionListener(listener); }

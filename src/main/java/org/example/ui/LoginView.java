@@ -121,7 +121,7 @@ public class LoginView extends JFrame {
         heroTitle.setFont(new Font("Inter", Font.BOLD, 28));
         heroTitle.setForeground(Color.decode("#333333"));
         
-        JLabel heroSubtitle = new JLabel("<html><center>La plataforma SaaS líder para el cuidado de tus pacientes.<br>Accede a herramientas de diagnóstico, historial clínico y más.</center></html>");
+        JLabel heroSubtitle = new JLabel("<html><center>La plataforma líder para el cuidado de tus pacientes.<br>Accede a herramientas de diagnóstico, historial clínico y más.</center></html>");
         heroSubtitle.setFont(new Font("Inter", Font.PLAIN, 14));
         heroSubtitle.setForeground(Color.decode("#333333"));
 

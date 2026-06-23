@@ -19,4 +19,5 @@ public interface EmpleadoEncargadoDAO {
     public void borrarEmpleadoEncargado(int dni) ;
 
     public EmpleadoEncargado autenticar(String username, String password);
+    public int count();
 }

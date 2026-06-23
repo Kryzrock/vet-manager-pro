@@ -126,4 +126,19 @@ public class MascotaDAOH2impl implements MascotaDAO {
             throw new IllegalArgumentException("Tipo de mascota desconocido: " + tipoMascota);
         }
     }
+
+    @Override
+    public int count() {
+        String query = "SELECT COUNT(*) FROM " + TABLE_NAME;
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al contar mascotas", e);
+        }
+        return 0;
+    }
 }

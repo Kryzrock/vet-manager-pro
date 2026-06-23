@@ -143,4 +143,18 @@ public class EmpleadoEncargadoDAOH2Impl implements EmpleadoEncargadoDAO {
         return null;
     }
 
+    @Override
+    public int count() {
+        String query = "SELECT COUNT(*) FROM " + TABLE_NAME;
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al contar empleados encargados", e);
+        }
+        return 0;
+    }
 }

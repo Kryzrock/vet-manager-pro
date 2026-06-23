@@ -11,4 +11,5 @@ public interface MascotaDAO {
     public Mascota obtenerMascotaPorDNI(int id);
     public void actualizarMascota(Mascota mascota, int id);
     public void borrarMascota(int id);
+    public int count();
 }

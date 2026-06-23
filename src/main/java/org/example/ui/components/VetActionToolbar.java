@@ -17,10 +17,9 @@ import java.awt.event.ActionListener;
 public class VetActionToolbar extends JPanel {
 
     private final JButton btnNuevaMascota;
-    private final JButton btnExportar;
 
     public VetActionToolbar() {
-        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[grow][]12[]", "center"));
+        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[grow][]", "center"));
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.decode("#E2E8F0"))); // Borde inferior Slate-200
 
@@ -41,25 +40,8 @@ public class VetActionToolbar extends JPanel {
                 BorderFactory.createEmptyBorder(8, 16, 8, 16)
         ));
 
-        // Botón Exportar (Estilo Secundario: White bg, Slate-200 border, dark text)
-        btnExportar = new JButton("Exportar", FontIcon.of(MaterialDesignD.DOWNLOAD, 16, Color.decode("#64748B")));
-        styleSecondaryButton(btnExportar);
-
         add(lblTitle, "left");
         add(btnNuevaMascota);
-        add(btnExportar);
-    }
-
-    private void styleSecondaryButton(JButton button) {
-        button.setBackground(Color.WHITE);
-        button.setForeground(Color.decode("#0F172A")); // Slate-900
-        button.setFont(new Font("Inter", Font.PLAIN, 13));
-        button.setFocusPainted(false);
-        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        button.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.decode("#E2E8F0"), 1), // Border Slate-200
-                BorderFactory.createEmptyBorder(8, 16, 8, 16)
-        ));
     }
 
     // Métodos para asignar ActionListeners
@@ -67,11 +49,6 @@ public class VetActionToolbar extends JPanel {
         btnNuevaMascota.addActionListener(listener);
     }
 
-    public void setExportarAction(ActionListener listener) {
-        btnExportar.addActionListener(listener);
-    }
-
     // Getters de los botones si son necesarios
     public JButton getBtnNuevaMascota() { return btnNuevaMascota; }
-    public JButton getBtnExportar() { return btnExportar; }
 }

@@ -27,15 +27,15 @@ public class BackupView extends JPanel {
         card.setBorder(BorderFactory.createLineBorder(Color.decode("#E2E8F0"), 1));
 
         // Título
-        JLabel titleLabel = new JLabel("Respaldo y Seguridad de Datos");
+        JLabel titleLabel = new JLabel("<html>Respaldo y Seguridad de Datos</html>");
         titleLabel.setFont(new Font("Inter", Font.BOLD, 20));
         titleLabel.setForeground(Color.decode("#0F172A"));
-        card.add(titleLabel, "gapbottom 10");
+        card.add(titleLabel, "gapbottom 10, wmin 0");
 
-        JLabel subtitleLabel = new JLabel("Gestione las copias de seguridad de la base de datos y exportaciones del sistema.");
+        JLabel subtitleLabel = new JLabel("<html>Gestione las copias de seguridad de la base de datos y exportaciones del sistema.</html>");
         subtitleLabel.setFont(new Font("Inter", Font.PLAIN, 13));
         subtitleLabel.setForeground(Color.decode("#64748B"));
-        card.add(subtitleLabel, "gapbottom 30");
+        card.add(subtitleLabel, "gapbottom 30, wmin 0");
 
         card.add(new JSeparator(), "growx, gapbottom 20");
 
