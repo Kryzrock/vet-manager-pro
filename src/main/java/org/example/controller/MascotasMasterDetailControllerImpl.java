@@ -126,37 +126,42 @@ public class MascotasMasterDetailControllerImpl {
         }
 
         SwingUtilities.invokeLater(() -> {
-            VetPetForm form = view.getPetForm();
-            form.clearErrors();
+            try {
+                VetPetForm form = view.getPetForm();
+                form.clearErrors();
 
-            // Setear campos básicos
-            form.getTxtNombre().setText(selected.getNombre());
-            form.setSelectedRaza(selected.getRaza());
-            form.getTxtPeso().setText(String.valueOf(selected.getPeso()));
+                // Setear campos básicos
+                form.getTxtNombre().setText(selected.getNombre());
+                form.setSelectedRaza(selected.getRaza());
+                form.getTxtPeso().setText(String.valueOf(selected.getPeso()));
 
-            // Setear Fecha
-            if (selected.getFechaNacimiento() != null) {
-                java.util.Date d = selected.getFechaNacimiento();
-                LocalDate localDate = d.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-                form.getDatePicker().setDate(localDate);
-            }
-
-            // Seleccionar Especie polimórfica (esto disparará el ActionListener del combo)
-            JComboBox<EspecieItem> cbE = form.getCbEspecie();
-            for (int i = 0; i < cbE.getItemCount(); i++) {
-                EspecieItem item = cbE.getItemAt(i);
-                if (item.getNombre().equalsIgnoreCase(selected.getEspecie())) {
-                    cbE.setSelectedItem(item);
-                    break;
+                // Setear Fecha
+                if (selected.getFechaNacimiento() != null) {
+                    java.util.Date d = selected.getFechaNacimiento();
+                    LocalDate localDate = d.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                    form.getDatePicker().setDate(localDate);
                 }
+
+                // Seleccionar Especie polimórfica (esto disparará el ActionListener del combo)
+                JComboBox<EspecieItem> cbE = form.getCbEspecie();
+                for (int i = 0; i < cbE.getItemCount(); i++) {
+                    EspecieItem item = cbE.getItemAt(i);
+                    if (item.getNombre().equalsIgnoreCase(selected.getEspecie())) {
+                        cbE.setSelectedItem(item);
+                        break;
+                    }
+                }
+
+                // Seleccionar Estado basado en la persistencia real de adopción
+                boolean adoptada = adopcionDAO.estaMascotaAdoptada(selected.getId());
+                form.getCbEstado().setSelectedItem(adoptada ? "Adoptado" : "Disponible");
+            } catch (Exception ex) {
+                System.err.println("Error al actualizar detalle visual en mostrarDetalleSeleccionado: " + ex.getMessage());
+                ex.printStackTrace();
+            } finally {
+                // Cargar Historial de adopción de la mascota seleccionada (después de la actualización de la UI)
+                cargarHistorial(selected.getId());
             }
-
-            // Seleccionar Estado basado en la persistencia real de adopción
-            boolean adoptada = adopcionDAO.estaMascotaAdoptada(selected.getId());
-            form.getCbEstado().setSelectedItem(adoptada ? "Adoptado" : "Disponible");
-
-            // Cargar Historial de adopción de la mascota seleccionada
-            cargarHistorial(selected.getId());
         });
     }
 
@@ -164,17 +169,27 @@ public class MascotasMasterDetailControllerImpl {
      * Consulta el historial de adopciones y lo plasma en el VetHistoryTable.
      */
     private void cargarHistorial(int mascotaId) {
-        List<Adopcion> adopciones = adopcionDAO.buscarPorMascotaId(mascotaId);
-        SwingUtilities.invokeLater(() -> {
-            DefaultTableModel tableModel = view.getHistoryTable().getModel();
-            tableModel.setRowCount(0);
-            for (Adopcion a : adopciones) {
-                String fecha = a.getFechaAdopcion() != null ? a.getFechaAdopcion().toString() : "N/A";
-                String adoptante = a.getAdoptante() != null ? a.getAdoptante().getNombre() : "N/A";
-                String empleado = a.getEmpleadoEncargado() != null ? a.getEmpleadoEncargado().getNombre() : "N/A";
-                tableModel.addRow(new Object[]{fecha, adoptante, empleado});
-            }
-        });
+        try {
+            List<Adopcion> adopciones = adopcionDAO.buscarPorMascotaId(mascotaId);
+            SwingUtilities.invokeLater(() -> {
+                try {
+                    DefaultTableModel tableModel = view.getHistoryTable().getModel();
+                    tableModel.setRowCount(0);
+                    for (Adopcion a : adopciones) {
+                        String fecha = a.getFechaAdopcion() != null ? a.getFechaAdopcion().toString() : "N/A";
+                        String adoptante = a.getAdoptante() != null ? a.getAdoptante().getNombre() : "N/A";
+                        String empleado = a.getEmpleadoEncargado() != null ? a.getEmpleadoEncargado().getNombre() : "N/A";
+                        tableModel.addRow(new Object[]{fecha, adoptante, empleado});
+                    }
+                } catch (Exception ex) {
+                    System.err.println("Error al actualizar la tabla de historial en el EDT: " + ex.getMessage());
+                    ex.printStackTrace();
+                }
+            });
+        } catch (Exception ex) {
+            System.err.println("Error al consultar el historial de adopciones en el DAO: " + ex.getMessage());
+            ex.printStackTrace();
+        }
     }
 
     /**

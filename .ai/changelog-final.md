@@ -25,6 +25,15 @@ Esta fase concluye el desarrollo del sistema implementando mejoras críticas de 
 ### 4. Documentación del Sistema
 * **Manual de Inicio Rápido:** Generación de un [README.md](file:///C:/Users/cagomez/Documents/GitHub/JavaTest/README.md) en formato Markdown profesional en la raíz del proyecto. El documento detalla requisitos de JDK 21, comandos de compilación/ejecución, usuarios y claves por defecto cargados desde el archivo de datos de prueba `seed-data.sql` y desglose de los cuatro pilares arquitectónicos (MVC, H2 relacional, Polimorfismo y Empaquetado).
 
+### 5. Hotfixes de Control de Calidad (QA RC1/RC2)
+* **Bloqueo de Edición en Tablas:** Se sobrescribió `isCellEditable` retornando `false` en las tablas de Reportes para impedir la modificación accidental de celdas.
+* **Limpiar Filtros en Reportes:** Integración de un botón de limpieza en `ReportesView` para resetear fechas y vaciar la grilla visual, llamando a `resetearVista()` desde `HomeControllerImpl`.
+* **Solución de Crash de EDT por Inmutabilidad:** Corrección de un crash de EDT (`UnsupportedOperationException`) al seleccionar mascotas mediante la instanciación de un `DefaultComboBoxModel` basado en `java.util.Vector` mutable para el combo de Razas.
+* **Carga Segura de Historial:** Envoltura robusta en bloques `try-catch` para la carga y renderizado del historial de adopciones en `MascotasMasterDetailControllerImpl` previniendo caídas del hilo gráfico.
+* **Alineación Simétrica del Buscador:** Asignación de la misma altura (`h 36!`) para el textfield y botón de búsqueda en la cabecera `VetHeader`.
+* **Diseño Adaptable en Reportes:** Reestructuración del panel de filtros en `ReportesView` implementando la propiedad `wrap` de MigLayout para evitar cortes visuales en pantallas angostas.
+* **Navegación Directa de Búsqueda:** Adición de una columna "Acción" con renderizador y editor personalizados para un botón "Ver" que navega directamente a la mascota seleccionada.
+
 ---
 
 ## Estado del Roadmap

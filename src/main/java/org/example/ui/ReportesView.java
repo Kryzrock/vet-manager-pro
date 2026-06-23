@@ -61,12 +61,12 @@ public class ReportesView extends JPanel {
         btnLimpiar.setFocusPainted(false);
         btnLimpiar.setFont(new Font("Inter", Font.BOLD, 13));
 
-        panelFiltros.add(lblTitulo, "gapright 30");
+        panelFiltros.add(lblTitulo, "gapright 30, wrap");
         panelFiltros.add(new JLabel("Desde:"), "split 2");
         panelFiltros.add(dateDesde, "width 180!");
         panelFiltros.add(new JLabel("Hasta:"), "split 2");
-        panelFiltros.add(dateHasta, "width 180!");
-        panelFiltros.add(btnFiltrar, "height 35!, gapleft 20");
+        panelFiltros.add(dateHasta, "width 180!, wrap");
+        panelFiltros.add(btnFiltrar, "height 35!, split 2");
         panelFiltros.add(btnLimpiar, "height 35!, gapleft 10");
 
         add(panelFiltros, "wrap, growx");

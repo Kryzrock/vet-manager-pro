@@ -48,8 +48,8 @@ public class VetHeader extends JPanel {
         btnBuscar.setFocusPainted(false);
         btnBuscar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-        add(searchField, "cell 1 0, split 2, width 320!, align center");
-        add(btnBuscar, "cell 1 0, gapleft 5");
+        add(searchField, "cell 1 0, split 2, w 300!, h 36!, align center");
+        add(btnBuscar, "cell 1 0, gapleft 5, h 36!");
 
         // Notifications
         JButton btnNotif = createIconButton(MaterialDesignB.BELL_OUTLINE);

@@ -137,57 +137,74 @@ public class VetPetForm extends JPanel {
     }
 
     private void actualizarRecomendaciones() {
-        EspecieItem selected = (EspecieItem) cbEspecie.getSelectedItem();
-        if (selected != null) {
-            recommendationPanel.mostrarRecomendacion(selected.crearRecomendacion());
+        try {
+            EspecieItem selected = (EspecieItem) cbEspecie.getSelectedItem();
+            if (selected != null) {
+                recommendationPanel.mostrarRecomendacion(selected.crearRecomendacion());
+            }
+        } catch (Exception ex) {
+            System.err.println("Error al actualizar recomendaciones: " + ex.getMessage());
+            ex.printStackTrace();
         }
     }
 
     private void actualizarRazas() {
-        cbRaza.removeAllItems();
-        EspecieItem selected = (EspecieItem) cbEspecie.getSelectedItem();
-        if (selected != null) {
-            String especie = selected.getNombre();
-            if ("Perro".equalsIgnoreCase(especie)) {
-                cbRaza.addItem("Mestizo");
-                cbRaza.addItem("Labrador");
-                cbRaza.addItem("Caniche");
-                cbRaza.addItem("Bulldog");
-                cbRaza.addItem("Ovejero");
-                cbRaza.addItem("Otro");
-            } else if ("Gato".equalsIgnoreCase(especie)) {
-                cbRaza.addItem("Mestizo");
-                cbRaza.addItem("Siamés");
-                cbRaza.addItem("Persa");
-                cbRaza.addItem("Maine Coon");
-                cbRaza.addItem("Otro");
-            } else if ("Ave".equalsIgnoreCase(especie)) {
-                cbRaza.addItem("Canario");
-                cbRaza.addItem("Loro");
-                cbRaza.addItem("Cacatúa");
-                cbRaza.addItem("Otro");
+        try {
+            EspecieItem selected = (EspecieItem) cbEspecie.getSelectedItem();
+            java.util.Vector<String> razas = new java.util.Vector<>();
+            if (selected != null) {
+                String especie = selected.getNombre();
+                if ("Perro".equalsIgnoreCase(especie)) {
+                    razas.add("Mestizo");
+                    razas.add("Labrador");
+                    razas.add("Caniche");
+                    razas.add("Bulldog");
+                    razas.add("Ovejero");
+                    razas.add("Otro");
+                } else if ("Gato".equalsIgnoreCase(especie)) {
+                    razas.add("Mestizo");
+                    razas.add("Siamés");
+                    razas.add("Persa");
+                    razas.add("Maine Coon");
+                    razas.add("Otro");
+                } else if ("Ave".equalsIgnoreCase(especie)) {
+                    razas.add("Canario");
+                    razas.add("Loro");
+                    razas.add("Cacatúa");
+                    razas.add("Otro");
+                }
             }
+            cbRaza.setModel(new DefaultComboBoxModel<>(razas));
+        } catch (Exception ex) {
+            System.err.println("Error al actualizar razas: " + ex.getMessage());
+            ex.printStackTrace();
         }
     }
 
     public void setSelectedRaza(String raza) {
-        if (raza == null || raza.isEmpty()) {
-            if (cbRaza.getItemCount() > 0) {
-                cbRaza.setSelectedIndex(0);
+        try {
+            if (raza == null || raza.isEmpty()) {
+                if (cbRaza.getItemCount() > 0) {
+                    cbRaza.setSelectedIndex(0);
+                }
+                return;
             }
-            return;
-        }
-        boolean found = false;
-        for (int i = 0; i < cbRaza.getItemCount(); i++) {
-            if (cbRaza.getItemAt(i).equalsIgnoreCase(raza)) {
-                cbRaza.setSelectedIndex(i);
-                found = true;
-                break;
+            boolean found = false;
+            for (int i = 0; i < cbRaza.getItemCount(); i++) {
+                if (cbRaza.getItemAt(i).equalsIgnoreCase(raza)) {
+                    cbRaza.setSelectedIndex(i);
+                    found = true;
+                    break;
+                }
             }
-        }
-        if (!found) {
-            cbRaza.addItem(raza);
-            cbRaza.setSelectedItem(raza);
+            if (!found) {
+                DefaultComboBoxModel<String> model = (DefaultComboBoxModel<String>) cbRaza.getModel();
+                model.addElement(raza);
+                cbRaza.setSelectedItem(raza);
+            }
+        } catch (Exception ex) {
+            System.err.println("Error al seleccionar raza: " + ex.getMessage());
+            ex.printStackTrace();
         }
     }
 
