@@ -32,7 +32,12 @@ Se reestructuró completamente el módulo de Gestión de Mascotas para pasar de 
   - Gestiona el guardado validando datos en el controlador y determinando polimórficamente si es un alta o modificación.
   - Maneja la eliminación mediante diálogos de confirmación nativos.
 
-### 4. Limpieza de Deuda Técnica (Warnings)
+### 4. Ajustes Críticos de Calidad y UX (Ajustes TL)
+- **Normalización de Raza:** Reemplazo de campo de texto por un `JComboBox<String>` en `VetPetForm` que se actualiza dinámicamente según la especie seleccionada (Perro, Gato, Ave).
+- **Peso Decimal:** Adaptación del input a formato decimal (ej. 0.5) con indicador visual y parseo robusto en el controlador que soporta el uso de comas (`replace(',', '.')`) y previene `NumberFormatException` no controladas.
+- **Script de Datos de Prueba (Seed Data):** Creación de `seed-data.sql` para poblar la base de datos con un juego completo de datos (3 empleados, 5 adoptantes, 12 mascotas y 8 adopciones distribuidas en los últimos 6 meses). Se configuró `DatabaseInitializer` para ejecutarlo automáticamente si la base de datos se detecta vacía.
+
+### 5. Limpieza de Deuda Técnica (Warnings)
 - Se eliminaron las variables e importaciones no utilizadas de `TitledBorder` en `MascotasMasterDetailView`.
 - Se eliminó el antiguo controlador e instancias de `MascotasControllerImpl` en `HomeControllerImpl`.
 - Se corrigió el bug de compilación/ejecución causado por la constraint inválida `shrink!` de MigLayout, reemplazándola por `[]` nativo para tamaños preferidos.
