@@ -60,7 +60,7 @@ public class LoginControllerImpl implements LoginController {
 
     @Override
     public void abrirRegistro() {
-        RegisterView registerView = new RegisterView();
+        RegisterView registerView = new RegisterView(loginView);
         new RegisterControllerImpl(registerView, empleadoDAO); 
         registerView.setVisible(true);
     }

@@ -38,72 +38,94 @@ public class LoginView extends JFrame {
     }
 
     private void initComponents() {
-        // Layout principal centrado
-        setLayout(new MigLayout("fill, insets 0", "[center]", "[center]"));
+        // Layout principal dividido en dos columnas exactas
+        setLayout(new MigLayout("fill, insets 0", "[50%, fill][50%, fill]", "[fill]"));
 
-        // CARD PRINCIPAL
-        JPanel card = new JPanel(new MigLayout("wrap, fillx, insets 40 50 40 50", "[fill]"));
-        card.setBackground(Color.WHITE);
-        card.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
-        
+        // COLUMNA IZQUIERDA (Formulario)
+        JPanel leftPanel = new JPanel(new MigLayout("fill, insets 0", "[center]", "[center]"));
+        leftPanel.setBackground(Color.WHITE);
+
+        // Contenedor del Formulario
+        JPanel formContainer = new JPanel(new MigLayout("wrap, fillx, insets 20 40 20 40", "[fill]"));
+        formContainer.setBackground(Color.WHITE);
+
         // TÍTULO Y SUBTÍTULO
         JLabel title = new JLabel("Bienvenido de nuevo");
         title.setFont(new Font("Inter", Font.BOLD, 26));
-        title.setForeground(new Color(17, 24, 39));
+        title.setForeground(Color.decode("#0F172A"));
         
         JLabel subtitle = new JLabel("Ingresa a la plataforma para gestionar tu veterinaria");
         subtitle.setFont(new Font("Inter", Font.PLAIN, 14));
-        subtitle.setForeground(new Color(107, 114, 128));
+        subtitle.setForeground(Color.decode("#64748B"));
 
         // ICONO DE LOGO (Simulado con Ikonli)
-        FontIcon logoIcon = FontIcon.of(MaterialDesignA.ACCOUNT_CIRCLE_OUTLINE, 48, new Color(0, 122, 255));
+        FontIcon logoIcon = FontIcon.of(MaterialDesignA.ACCOUNT_CIRCLE_OUTLINE, 48, Color.decode("#0EA5E9"));
         JLabel logoLabel = new JLabel(logoIcon);
 
-        card.add(logoLabel, "center, gapbottom 10");
-        card.add(title, "center, gapbottom 5");
-        card.add(subtitle, "center, gapbottom 30");
+        formContainer.add(logoLabel, "center, gapbottom 10");
+        formContainer.add(title, "center, gapbottom 5");
+        formContainer.add(subtitle, "center, gapbottom 30");
 
         // CAMPOS DE ENTRADA
-        card.add(new JLabel("Email o Usuario"), "gapbottom 5");
+        formContainer.add(new JLabel("Email o Usuario"), "gapbottom 5");
         username = new JTextField();
         username.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "ejemplo@veterinaria.com");
-        card.add(username, "h 40!, gapbottom 15");
+        formContainer.add(username, "h 40!, gapbottom 15");
 
-        card.add(new JLabel("Contraseña"), "gapbottom 5");
+        formContainer.add(new JLabel("Contraseña"), "gapbottom 5");
         password = new JPasswordField();
+        password.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "••••••••");
         password.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true;");
-        card.add(password, "h 40!, gapbottom 25");
+        formContainer.add(password, "h 40!, gapbottom 25");
 
         // BOTÓN LOGIN (Acción Principal)
         login = new JButton("Iniciar Sesión");
-        login.setBackground(Color.decode("#007AFF"));
+        login.setBackground(Color.decode("#0EA5E9"));
         login.setForeground(Color.WHITE);
         login.setFocusPainted(false);
         login.setFont(new Font("Inter", Font.BOLD, 14));
         login.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        card.add(login, "h 45!, gapbottom 20");
+        formContainer.add(login, "h 45!, gapbottom 20");
 
         // SEPARADOR / OTRAS ACCIONES
         JSeparator separator = new JSeparator();
-        card.add(separator, "gapbottom 20");
+        formContainer.add(separator, "gapbottom 20");
 
         JPanel footerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
         footerPanel.setOpaque(false);
         JLabel noCuenta = new JLabel("¿No tienes cuenta?");
-        noCuenta.setForeground(new Color(107, 114, 128));
+        noCuenta.setForeground(Color.decode("#64748B"));
         
         register = new JButton("Regístrate");
-        register.putClientProperty(FlatClientProperties.STYLE, "buttonType: help; foreground: #007AFF;");
-        register.setBorder(new EmptyBorder(0,0,0,0));
+        register.setForeground(Color.decode("#0EA5E9"));
+        register.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
         register.setContentAreaFilled(false);
+        register.setFocusPainted(false);
         register.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         footerPanel.add(noCuenta);
         footerPanel.add(register);
-        card.add(footerPanel);
+        formContainer.add(footerPanel);
 
-        // Añadir la card al centro del JFrame
-        add(card, "width 400::450");
+        leftPanel.add(formContainer, "width 320::400");
+        add(leftPanel, "cell 0 0, grow");
+
+        // COLUMNA DERECHA (Hero Panel)
+        JPanel rightPanel = new JPanel(new MigLayout("wrap, fill, insets 40", "[center]", "[center]"));
+        rightPanel.setBackground(Color.decode("#0F172A"));
+
+        JLabel heroTitle = new JLabel("<html><center>Transformando la<br>gestión veterinaria</center></html>");
+        heroTitle.setFont(new Font("Inter", Font.BOLD, 28));
+        heroTitle.setForeground(Color.WHITE);
+        
+        JLabel heroSubtitle = new JLabel("<html><center>La plataforma SaaS líder para el cuidado de tus pacientes.<br>Accede a herramientas de diagnóstico, historial clínico y más.</center></html>");
+        heroSubtitle.setFont(new Font("Inter", Font.PLAIN, 14));
+        heroSubtitle.setForeground(Color.decode("#94A3B8"));
+
+        rightPanel.add(heroTitle, "gapbottom 15");
+        rightPanel.add(heroSubtitle, "");
+
+        add(rightPanel, "cell 1 0, grow");
     }
 
     public String getUsername() { return username.getText(); }
