@@ -154,21 +154,6 @@ public class HomeView extends JFrame {
         return card;
     }
 
-    private JPanel createAlertItem(String message, Color color) {
-        JPanel alert = new JPanel(new MigLayout("insets 12", "[]10[grow]"));
-        alert.setBackground(Color.WHITE);
-        alert.setBorder(BorderFactory.createLineBorder(new Color(226, 232, 240), 1));
-        
-        JLabel dot = new JLabel(FontIcon.of(MaterialDesignC.CIRCLE, 10, color));
-        JLabel msg = new JLabel(message);
-        msg.setFont(new Font("Inter", Font.PLAIN, 13));
-        msg.setForeground(new Color(51, 65, 85));
-        
-        alert.add(dot);
-        alert.add(msg);
-        return alert;
-    }
-
     private JPanel createPlaceholderPanel(String title, org.kordamp.ikonli.Ikon iconCode) {
         JPanel panel = new JPanel(new MigLayout("fill", "[center]", "[center]"));
         panel.setOpaque(false);

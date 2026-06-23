@@ -6,6 +6,8 @@ import org.example.ui.ReportesView;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -44,7 +46,8 @@ public class ReportesControllerImpl {
             for (int i = 0; i < model.getColumnCount(); i++) {
                 String columnName = model.getColumnName(i);
                 // Mapeo flexible basado en etiquetas SQL de ReportesDAOH2Impl
-                rowData[i] = fila.getOrDefault(columnName, "");
+                String key = columnName.equals("Total Adopciones") ? "Total" : columnName;
+                rowData[i] = fila.getOrDefault(key, "");
             }
             model.addRow(rowData);
         }
@@ -65,5 +68,61 @@ public class ReportesControllerImpl {
         
         // Volcado opcional a consola para auditoría técnica
         resultados.forEach(System.out::println);
+
+        // Actualización visual obligatoria dentro del EDT
+        SwingUtilities.invokeLater(() -> {
+            DefaultTableModel modelMascotas = (DefaultTableModel) view.getTableTopMascotas().getModel();
+            DefaultTableModel modelEmpleados = (DefaultTableModel) view.getTableTopEmpleados().getModel();
+            DefaultTableModel modelEspecie = (DefaultTableModel) view.getTablePorEspecie().getModel();
+
+            modelMascotas.setRowCount(0);
+            modelEmpleados.setRowCount(0);
+            modelEspecie.setRowCount(0);
+
+            // 1. Calcular y poblar Top Mascotas (limite a 3)
+            Map<String, Integer> mascotaMap = new HashMap<>();
+            for (Map<String, Object> r : resultados) {
+                String name = (String) r.get("Mascota");
+                if (name != null) {
+                    mascotaMap.put(name, mascotaMap.getOrDefault(name, 0) + 1);
+                }
+            }
+            List<Map.Entry<String, Integer>> listMascotas = new ArrayList<>(mascotaMap.entrySet());
+            listMascotas.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+            int countMascotas = 0;
+            for (Map.Entry<String, Integer> entry : listMascotas) {
+                if (countMascotas >= 3) break;
+                modelMascotas.addRow(new Object[]{entry.getKey(), entry.getValue()});
+                countMascotas++;
+            }
+
+            // 2. Calcular y poblar Top Empleados
+            Map<String, Integer> empleadoMap = new HashMap<>();
+            for (Map<String, Object> r : resultados) {
+                String name = (String) r.get("Empleado");
+                if (name != null) {
+                    empleadoMap.put(name, empleadoMap.getOrDefault(name, 0) + 1);
+                }
+            }
+            List<Map.Entry<String, Integer>> listEmpleados = new ArrayList<>(empleadoMap.entrySet());
+            listEmpleados.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+            for (Map.Entry<String, Integer> entry : listEmpleados) {
+                modelEmpleados.addRow(new Object[]{entry.getKey(), entry.getValue()});
+            }
+
+            // 3. Calcular y poblar Adopciones por Especie
+            Map<String, Integer> especieMap = new HashMap<>();
+            for (Map<String, Object> r : resultados) {
+                String name = (String) r.get("Especie");
+                if (name != null) {
+                    especieMap.put(name, especieMap.getOrDefault(name, 0) + 1);
+                }
+            }
+            List<Map.Entry<String, Integer>> listEspecie = new ArrayList<>(especieMap.entrySet());
+            listEspecie.sort((e1, e2) -> e2.getValue().compareTo(e1.getValue()));
+            for (Map.Entry<String, Integer> entry : listEspecie) {
+                modelEspecie.addRow(new Object[]{entry.getKey(), entry.getValue()});
+            }
+        });
     }
 }

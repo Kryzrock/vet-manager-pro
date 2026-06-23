@@ -43,7 +43,7 @@ public class ReportesDAOH2Impl implements ReportesDAO {
 
     @Override
     public List<Map<String, Object>> obtenerAdopcionesPorRangoFecha(LocalDate inicio, LocalDate fin) {
-        String sql = "SELECT a.id, m.name AS Mascota, ad.name AS Adoptante, e.nombre AS Empleado, a.fecha " +
+        String sql = "SELECT a.id, m.name AS Mascota, m.tipoMascota AS Especie, ad.name AS Adoptante, e.nombre AS Empleado, a.fecha " +
                      "FROM adopcion a " +
                      "JOIN Mascota m ON a.mascota_id = m.id " +
                      "JOIN adoptante ad ON a.adoptante_id = ad.dni " +

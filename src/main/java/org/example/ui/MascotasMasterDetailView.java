@@ -53,7 +53,7 @@ public class MascotasMasterDetailView extends JPanel {
         JPanel detailContainer = new JPanel(new MigLayout("wrap 1, fillx, insets 0", "[fill]"));
         detailContainer.setOpaque(false);
         detailContainer.add(petForm, "growx");
-        detailContainer.add(historyTable, "growx, gaptotop 16");
+        detailContainer.add(historyTable, "growx, gaptop 16");
 
         JScrollPane detailScrollPane = new JScrollPane(detailContainer);
         detailScrollPane.setBorder(BorderFactory.createEmptyBorder());
