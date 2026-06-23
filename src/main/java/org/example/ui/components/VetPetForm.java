@@ -21,7 +21,7 @@ import java.awt.*;
 public class VetPetForm extends JPanel {
 
     private final JTextField txtNombre;
-    private final JTextField txtRaza;
+    private final JComboBox<String> cbRaza;
     private final JTextField txtPeso;
     private final DatePicker datePicker;
     private final JComboBox<EspecieItem> cbEspecie;
@@ -54,7 +54,9 @@ public class VetPetForm extends JPanel {
         cbEspecie.addItem(new EspecieItem("Gato", RecomendacionGato::new));
         cbEspecie.addItem(new EspecieItem("Ave", RecomendacionAve::new));
 
-        txtRaza = createStyledTextField("Raza (ej. Labrador, Persa)");
+        cbRaza = new JComboBox<>();
+        cbRaza.setFont(new Font("Inter", Font.PLAIN, 13));
+        cbRaza.setBackground(Color.WHITE);
         
         // DatePicker Setup
         DatePickerSettings dateSettings = new DatePickerSettings();
@@ -67,7 +69,7 @@ public class VetPetForm extends JPanel {
         // Agregar campos a Datos Básicos
         pnlDatosBasicos.add(createFieldGroup("Nombre", txtNombre, "nombre"), "growx");
         pnlDatosBasicos.add(createFieldGroup("Especie", cbEspecie, "especie"), "growx, wrap");
-        pnlDatosBasicos.add(createFieldGroup("Raza", txtRaza, "raza"), "growx");
+        pnlDatosBasicos.add(createFieldGroup("Raza", cbRaza, "raza"), "growx");
         pnlDatosBasicos.add(createFieldGroup("Fecha de Nacimiento", datePicker, "fecha"), "growx, wrap");
 
         add(pnlDatosBasicos, "wrap");
@@ -77,7 +79,7 @@ public class VetPetForm extends JPanel {
         pnlDatosFisicos.setBackground(Color.WHITE);
         styleCardBorder(pnlDatosFisicos, "DATOS FÍSICOS");
 
-        txtPeso = createStyledTextField("Peso en Kg");
+        txtPeso = createStyledTextField("Peso en Kg (ej. 0.5)");
         cbEstado = new JComboBox<>(new String[]{"Disponible", "Adoptado"});
 
         pnlDatosFisicos.add(createFieldGroup("Peso (Kg)", txtPeso, "peso"), "growx");
@@ -123,17 +125,69 @@ public class VetPetForm extends JPanel {
         pnlBotones.add(btnEliminar, "growx");
         add(pnlBotones, "growx, gaptop 10");
 
-        // Lógica de Eventos UI: Actualizar panel de recomendaciones polimórfico al cambiar de especie
-        cbEspecie.addActionListener(e -> actualizarRecomendaciones());
+        // Lógica de Eventos UI: Actualizar panel de recomendaciones polimórfico y razas al cambiar de especie
+        cbEspecie.addActionListener(e -> {
+            actualizarRecomendaciones();
+            actualizarRazas();
+        });
         
-        // Cargar recomendaciones iniciales
+        // Cargar recomendaciones y razas iniciales
         actualizarRecomendaciones();
+        actualizarRazas();
     }
 
     private void actualizarRecomendaciones() {
         EspecieItem selected = (EspecieItem) cbEspecie.getSelectedItem();
         if (selected != null) {
             recommendationPanel.mostrarRecomendacion(selected.crearRecomendacion());
+        }
+    }
+
+    private void actualizarRazas() {
+        cbRaza.removeAllItems();
+        EspecieItem selected = (EspecieItem) cbEspecie.getSelectedItem();
+        if (selected != null) {
+            String especie = selected.getNombre();
+            if ("Perro".equalsIgnoreCase(especie)) {
+                cbRaza.addItem("Mestizo");
+                cbRaza.addItem("Labrador");
+                cbRaza.addItem("Caniche");
+                cbRaza.addItem("Bulldog");
+                cbRaza.addItem("Ovejero");
+                cbRaza.addItem("Otro");
+            } else if ("Gato".equalsIgnoreCase(especie)) {
+                cbRaza.addItem("Mestizo");
+                cbRaza.addItem("Siamés");
+                cbRaza.addItem("Persa");
+                cbRaza.addItem("Maine Coon");
+                cbRaza.addItem("Otro");
+            } else if ("Ave".equalsIgnoreCase(especie)) {
+                cbRaza.addItem("Canario");
+                cbRaza.addItem("Loro");
+                cbRaza.addItem("Cacatúa");
+                cbRaza.addItem("Otro");
+            }
+        }
+    }
+
+    public void setSelectedRaza(String raza) {
+        if (raza == null || raza.isEmpty()) {
+            if (cbRaza.getItemCount() > 0) {
+                cbRaza.setSelectedIndex(0);
+            }
+            return;
+        }
+        boolean found = false;
+        for (int i = 0; i < cbRaza.getItemCount(); i++) {
+            if (cbRaza.getItemAt(i).equalsIgnoreCase(raza)) {
+                cbRaza.setSelectedIndex(i);
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            cbRaza.addItem(raza);
+            cbRaza.setSelectedItem(raza);
         }
     }
 
@@ -216,7 +270,7 @@ public class VetPetForm extends JPanel {
 
     // Getters para interacción externa
     public JTextField getTxtNombre() { return txtNombre; }
-    public JTextField getTxtRaza() { return txtRaza; }
+    public JComboBox<String> getCbRaza() { return cbRaza; }
     public JTextField getTxtPeso() { return txtPeso; }
     public DatePicker getDatePicker() { return datePicker; }
     public JComboBox<EspecieItem> getCbEspecie() { return cbEspecie; }

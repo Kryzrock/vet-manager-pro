@@ -131,7 +131,7 @@ public class MascotasMasterDetailControllerImpl {
 
             // Setear campos básicos
             form.getTxtNombre().setText(selected.getNombre());
-            form.getTxtRaza().setText(selected.getRaza() != null ? selected.getRaza() : "");
+            form.setSelectedRaza(selected.getRaza());
             form.getTxtPeso().setText(String.valueOf(selected.getPeso()));
 
             // Setear Fecha
@@ -184,7 +184,7 @@ public class MascotasMasterDetailControllerImpl {
         form.clearErrors();
 
         String nombre = form.getTxtNombre().getText().trim();
-        String raza = form.getTxtRaza().getText().trim();
+        String raza = (form.getCbRaza().getSelectedItem() != null) ? ((String) form.getCbRaza().getSelectedItem()).trim() : "";
         String pesoStr = form.getTxtPeso().getText().trim();
         EspecieItem especieItem = (EspecieItem) form.getCbEspecie().getSelectedItem();
         LocalDate localDate = form.getDatePicker().getDate();
@@ -212,6 +212,7 @@ public class MascotasMasterDetailControllerImpl {
                 form.showFieldError("peso", "El peso es obligatorio.");
                 hasError = true;
             } else {
+                pesoStr = pesoStr.replace(',', '.');
                 peso = Double.parseDouble(pesoStr);
                 if (peso <= 0) {
                     form.showFieldError("peso", "El peso debe ser mayor a 0.");
@@ -309,7 +310,7 @@ public class MascotasMasterDetailControllerImpl {
             VetPetForm form = view.getPetForm();
             form.clearErrors();
             form.getTxtNombre().setText("");
-            form.getTxtRaza().setText("");
+            form.setSelectedRaza("");
             form.getTxtPeso().setText("");
             form.getDatePicker().setDateToToday();
             form.getCbEspecie().setSelectedIndex(0);
