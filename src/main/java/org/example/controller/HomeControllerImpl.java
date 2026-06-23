@@ -31,6 +31,7 @@ public class HomeControllerImpl implements HomeController {
     private HomeView view;
     private AdopcionService adopcionService;
     private ReportesControllerImpl reportesController;
+    private MascotasMasterDetailControllerImpl mascotasController;
     
     private final MascotaDAO mascotaDAO;
     private final AdopcionDAO adopcionDAO;
@@ -51,7 +52,7 @@ public class HomeControllerImpl implements HomeController {
         this.view.addContentPanel(masterDetailView, "MASCOTAS");
 
         // Inicializar controlador de Mascotas Master-Detail
-        new MascotasMasterDetailControllerImpl(this.mascotaDAO, this.adopcionDAO, masterDetailView);
+        this.mascotasController = new MascotasMasterDetailControllerImpl(this.mascotaDAO, this.adopcionDAO, masterDetailView);
 
         // Inicializar controlador de Reportes
         ReportesDAO reportesDAO = new ReportesDAOH2Impl();
@@ -61,7 +62,7 @@ public class HomeControllerImpl implements HomeController {
         BuscadorDAO buscadorDAO = new BuscadorDAOH2Impl();
         ResultadosBusquedaView busquedaView = new ResultadosBusquedaView();
         this.view.addContentPanel(busquedaView, "BUSQUEDA");
-        new BuscadorControllerImpl(buscadorDAO, busquedaView, view.getHeader(), view);
+        new BuscadorControllerImpl(buscadorDAO, busquedaView, view.getHeader(), view, this);
 
         // Inicializar controlador de Backup y Sistema
         BackupDAO backupDAO = new BackupDAOH2Impl();
@@ -82,6 +83,7 @@ public class HomeControllerImpl implements HomeController {
         this.view.setEmpleadosAction(e -> this.view.showPanel("Empleados"));
         this.view.setReportesAction(e -> {
             this.view.showPanel("Reportes");
+            this.reportesController.resetearVista();
             this.reportesController.cargarMetricasIniciales();
         });
         this.view.setBackupAction(e -> this.view.showPanel("BACKUP"));
@@ -137,6 +139,14 @@ public class HomeControllerImpl implements HomeController {
     @Override
     public void cerrarAdopcion() {
 
+    }
+
+    @Override
+    public void mostrarMascotaEspecifica(String nombreMascota) {
+        this.view.showPanel("MASCOTAS");
+        if (this.mascotasController != null) {
+            this.mascotasController.seleccionarMascotaPorNombre(nombreMascota);
+        }
     }
 
     private void actualizarMetricasDashboard() {

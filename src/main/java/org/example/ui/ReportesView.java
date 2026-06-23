@@ -19,6 +19,7 @@ public class ReportesView extends JPanel {
     private DatePicker dateDesde;
     private DatePicker dateHasta;
     private JButton btnFiltrar;
+    private JButton btnLimpiar;
 
     private VetDataTable tableTopMascotas;
     private VetDataTable tableTopEmpleados;
@@ -54,12 +55,19 @@ public class ReportesView extends JPanel {
         btnFiltrar.setFocusPainted(false);
         btnFiltrar.setFont(new Font("Inter", Font.BOLD, 13));
 
+        btnLimpiar = new JButton("Limpiar Filtros");
+        btnLimpiar.setBackground(Color.decode("#F1F5F9"));
+        btnLimpiar.setForeground(Color.decode("#475569"));
+        btnLimpiar.setFocusPainted(false);
+        btnLimpiar.setFont(new Font("Inter", Font.BOLD, 13));
+
         panelFiltros.add(lblTitulo, "gapright 30");
         panelFiltros.add(new JLabel("Desde:"), "split 2");
         panelFiltros.add(dateDesde, "width 180!");
         panelFiltros.add(new JLabel("Hasta:"), "split 2");
         panelFiltros.add(dateHasta, "width 180!");
         panelFiltros.add(btnFiltrar, "height 35!, gapleft 20");
+        panelFiltros.add(btnLimpiar, "height 35!, gapleft 10");
 
         add(panelFiltros, "wrap, growx");
 
@@ -69,17 +77,32 @@ public class ReportesView extends JPanel {
 
         // Card 1: Top Mascotas
         tableTopMascotas = new VetDataTable();
-        tableTopMascotas.setModel(new DefaultTableModel(new String[]{"Mascota", "Total Adopciones"}, 0));
+        tableTopMascotas.setModel(new DefaultTableModel(new String[]{"Mascota", "Total Adopciones"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
         panelGrilla.add(createReportCard("Top 3 Mascotas", tableTopMascotas), "grow");
 
         // Card 2: Top Empleados
         tableTopEmpleados = new VetDataTable();
-        tableTopEmpleados.setModel(new DefaultTableModel(new String[]{"Empleado", "Total Adopciones"}, 0));
+        tableTopEmpleados.setModel(new DefaultTableModel(new String[]{"Empleado", "Total Adopciones"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
         panelGrilla.add(createReportCard("Top Empleados", tableTopEmpleados), "grow");
 
         // Card 3: Por Especie
         tablePorEspecie = new VetDataTable();
-        tablePorEspecie.setModel(new DefaultTableModel(new String[]{"Especie", "Total"}, 0));
+        tablePorEspecie.setModel(new DefaultTableModel(new String[]{"Especie", "Total"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
         panelGrilla.add(createReportCard("Adopciones por Especie", tablePorEspecie), "grow");
 
         add(panelGrilla, "growx");
@@ -118,6 +141,7 @@ public class ReportesView extends JPanel {
     public DatePicker getDateDesde() { return dateDesde; }
     public DatePicker getDateHasta() { return dateHasta; }
     public JButton getBtnFiltrar() { return btnFiltrar; }
+    public JButton getBtnLimpiar() { return btnLimpiar; }
     public VetDataTable getTableTopMascotas() { return tableTopMascotas; }
     public VetDataTable getTableTopEmpleados() { return tableTopEmpleados; }
     public VetDataTable getTablePorEspecie() { return tablePorEspecie; }

@@ -164,16 +164,17 @@ public class MascotasMasterDetailControllerImpl {
      * Consulta el historial de adopciones y lo plasma en el VetHistoryTable.
      */
     private void cargarHistorial(int mascotaId) {
-        DefaultTableModel tableModel = view.getHistoryTable().getModel();
-        tableModel.setRowCount(0);
-
         List<Adopcion> adopciones = adopcionDAO.buscarPorMascotaId(mascotaId);
-        for (Adopcion a : adopciones) {
-            String fecha = a.getFechaAdopcion() != null ? a.getFechaAdopcion().toString() : "N/A";
-            String adoptante = a.getAdoptante() != null ? a.getAdoptante().getNombre() : "N/A";
-            String empleado = a.getEmpleadoEncargado() != null ? a.getEmpleadoEncargado().getNombre() : "N/A";
-            tableModel.addRow(new Object[]{fecha, adoptante, empleado});
-        }
+        SwingUtilities.invokeLater(() -> {
+            DefaultTableModel tableModel = view.getHistoryTable().getModel();
+            tableModel.setRowCount(0);
+            for (Adopcion a : adopciones) {
+                String fecha = a.getFechaAdopcion() != null ? a.getFechaAdopcion().toString() : "N/A";
+                String adoptante = a.getAdoptante() != null ? a.getAdoptante().getNombre() : "N/A";
+                String empleado = a.getEmpleadoEncargado() != null ? a.getEmpleadoEncargado().getNombre() : "N/A";
+                tableModel.addRow(new Object[]{fecha, adoptante, empleado});
+            }
+        });
     }
 
     /**
@@ -317,6 +318,21 @@ public class MascotasMasterDetailControllerImpl {
             form.getCbEstado().setSelectedIndex(0);
 
             view.getHistoryTable().getModel().setRowCount(0);
+        });
+    }
+
+    public void seleccionarMascotaPorNombre(String nombre) {
+        SwingUtilities.invokeLater(() -> {
+            JList<Mascota> list = view.getPetList().getList();
+            ListModel<Mascota> model = list.getModel();
+            for (int i = 0; i < model.getSize(); i++) {
+                Mascota m = model.getElementAt(i);
+                if (m.getNombre().equalsIgnoreCase(nombre)) {
+                    list.setSelectedIndex(i);
+                    list.ensureIndexIsVisible(i);
+                    break;
+                }
+            }
         });
     }
 }

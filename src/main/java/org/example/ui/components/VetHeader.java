@@ -4,6 +4,7 @@ import com.formdev.flatlaf.FlatClientProperties;
 import net.miginfocom.swing.MigLayout;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignA;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignB;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignM;
 import org.kordamp.ikonli.swing.FontIcon;
 
 import javax.swing.*;
@@ -16,6 +17,7 @@ public class VetHeader extends JPanel {
 
     private final JLabel sectionTitle;
     private final JTextField searchField;
+    private final JButton btnBuscar;
     private final JLabel userName;
 
     public VetHeader(String title) {
@@ -36,7 +38,18 @@ public class VetHeader extends JPanel {
         searchField.putClientProperty(FlatClientProperties.STYLE, "showClearButton: true;");
         searchField.setBorder(BorderFactory.createLineBorder(Color.decode("#e2e8f0"), 1));
         searchField.setMargin(new Insets(5, 10, 5, 10));
-        add(searchField, "cell 1 0, width 320!, align center");
+
+        btnBuscar = new JButton(FontIcon.of(MaterialDesignM.MAGNIFY, 16, Color.decode("#64748B")));
+        btnBuscar.setBackground(Color.decode("#f8fafc"));
+        btnBuscar.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Color.decode("#e2e8f0"), 1),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)
+        ));
+        btnBuscar.setFocusPainted(false);
+        btnBuscar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        add(searchField, "cell 1 0, split 2, width 320!, align center");
+        add(btnBuscar, "cell 1 0, gapleft 5");
 
         // Notifications
         JButton btnNotif = createIconButton(MaterialDesignB.BELL_OUTLINE);
@@ -76,5 +89,9 @@ public class VetHeader extends JPanel {
 
     public JTextField getSearchField() {
         return searchField;
+    }
+
+    public JButton getBtnBuscar() {
+        return btnBuscar;
     }
 }

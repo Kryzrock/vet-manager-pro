@@ -27,6 +27,17 @@ public class ReportesControllerImpl {
 
     private void initController() {
         view.getBtnFiltrar().addActionListener(e -> filtrarPorFecha());
+        view.getBtnLimpiar().addActionListener(e -> resetearVista());
+    }
+
+    public void resetearVista() {
+        SwingUtilities.invokeLater(() -> {
+            view.getDateDesde().setDate(null);
+            view.getDateHasta().setDate(null);
+            ((DefaultTableModel) view.getTableTopMascotas().getModel()).setRowCount(0);
+            ((DefaultTableModel) view.getTableTopEmpleados().getModel()).setRowCount(0);
+            ((DefaultTableModel) view.getTablePorEspecie().getModel()).setRowCount(0);
+        });
     }
 
     public void cargarMetricasIniciales() {

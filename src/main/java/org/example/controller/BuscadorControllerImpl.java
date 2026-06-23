@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import org.example.DAO.interfaces.BuscadorDAO;
+import org.example.controller.interfaces.HomeController;
 import org.example.ui.HomeView;
 import org.example.ui.ResultadosBusquedaView;
 import org.example.ui.components.VetHeader;
@@ -23,13 +24,15 @@ public class BuscadorControllerImpl {
     private final ResultadosBusquedaView view;
     private final VetHeader header;
     private final HomeView homeView;
+    private final HomeController homeController;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
-    public BuscadorControllerImpl(BuscadorDAO buscadorDAO, ResultadosBusquedaView view, VetHeader header, HomeView homeView) {
+    public BuscadorControllerImpl(BuscadorDAO buscadorDAO, ResultadosBusquedaView view, VetHeader header, HomeView homeView, HomeController homeController) {
         this.buscadorDAO = buscadorDAO;
         this.view = view;
         this.header = header;
         this.homeView = homeView;
+        this.homeController = homeController;
         initListeners();
     }
 
@@ -39,6 +42,17 @@ public class BuscadorControllerImpl {
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER) {
                     ejecutarBusqueda();
+                }
+            }
+        });
+        header.getBtnBuscar().addActionListener(e -> ejecutarBusqueda());
+
+        view.setVerButtonCallback(row -> {
+            String tipo = (String) view.getTable().getValueAt(row, 0);
+            String nombre = (String) view.getTable().getValueAt(row, 1);
+            if ("Mascota".equalsIgnoreCase(tipo)) {
+                if (homeController != null) {
+                    homeController.mostrarMascotaEspecifica(nombre);
                 }
             }
         });
@@ -72,7 +86,8 @@ public class BuscadorControllerImpl {
                         row.get("tipo_entidad"),
                         row.get("nombre_entidad"),
                         fechaFormateada,
-                        row.get("modificado_por")
+                        row.get("modificado_por"),
+                        "Ver"
                 };
                 model.addRow(rowData);
             }

@@ -16,9 +16,9 @@ public class VetRecommendationPanel extends JPanel {
 
     public VetRecommendationPanel() {
         setLayout(new BorderLayout());
-        setBackground(Color.decode("#F8FAFC")); // Fondo Slate-50
+        setBackground(Color.decode("#E0F2FE")); // Fondo azul claro para resaltar recomendaciones
         setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(Color.decode("#E2E8F0"), 1), // Borde fino Slate-200
+                BorderFactory.createLineBorder(Color.decode("#93C5FD"), 1), // Borde azul a juego
                 BorderFactory.createEmptyBorder(12, 16, 12, 16)
         ));
 

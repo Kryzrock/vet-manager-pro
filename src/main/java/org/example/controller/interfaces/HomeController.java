@@ -4,6 +4,7 @@ public interface HomeController {
 
     void abrirAdopcion();
     void cerrarAdopcion();
+    void mostrarMascotaEspecifica(String nombreMascota);
 
 }
 
