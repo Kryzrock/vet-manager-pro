@@ -35,7 +35,7 @@ public class ReportesView extends JPanel {
 
         // 1. Panel Superior: Filtros
         JPanel panelFiltros = createCardPanel();
-        panelFiltros.setLayout(new MigLayout("insets 15", "[]15[]15[]", "[]"));
+        panelFiltros.setLayout(new MigLayout("insets 10, fillx", "[][150!][][150!][push][]", "[]10[]"));
         
         JLabel lblTitulo = new JLabel("Reportes de Adopción");
         lblTitulo.setFont(new Font("Inter", Font.BOLD, 18));
@@ -61,13 +61,18 @@ public class ReportesView extends JPanel {
         btnLimpiar.setFocusPainted(false);
         btnLimpiar.setFont(new Font("Inter", Font.BOLD, 13));
 
-        panelFiltros.add(lblTitulo, "gapright 30, wrap");
-        panelFiltros.add(new JLabel("Desde:"), "split 2");
-        panelFiltros.add(dateDesde, "width 180!");
-        panelFiltros.add(new JLabel("Hasta:"), "split 2");
-        panelFiltros.add(dateHasta, "width 180!, wrap");
-        panelFiltros.add(btnFiltrar, "height 35!, split 2");
-        panelFiltros.add(btnLimpiar, "height 35!, gapleft 10");
+        JPanel panelBotones = new JPanel(new MigLayout("insets 0, gap 10", "[][]"));
+        panelBotones.setOpaque(false);
+        panelBotones.add(btnFiltrar, "h 35!");
+        panelBotones.add(btnLimpiar, "h 35!");
+
+        panelFiltros.add(lblTitulo, "span, wrap");
+        panelFiltros.add(new JLabel("Desde:"));
+        panelFiltros.add(dateDesde, "growx");
+        panelFiltros.add(new JLabel("Hasta:"));
+        panelFiltros.add(dateHasta, "growx");
+        panelFiltros.add(new JLabel(""), "growx");
+        panelFiltros.add(panelBotones, "align right");
 
         add(panelFiltros, "wrap, growx");
 

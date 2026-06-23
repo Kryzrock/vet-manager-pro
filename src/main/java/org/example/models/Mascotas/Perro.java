@@ -20,11 +20,11 @@ public class Perro extends Mascota {
 
     @Override
     public List<String> obtenerRecomendacionesCuidado() {
-        return List.of(
+        return new java.util.ArrayList<>(List.of(
             "Vacunación anual obligatoria contra Rabia y Parvovirus.",
             "Realizar paseos diarios de al menos 30 minutos para mantener su salud física y mental.",
             "Cepillado regular del pelaje (2-3 veces por semana) para evitar nudos y controlar la caída."
-        );
+        ));
     }
 
     @Override

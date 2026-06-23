@@ -20,11 +20,11 @@ public class Gato extends Mascota {
 
     @Override
     public List<String> obtenerRecomendacionesCuidado() {
-        return List.of(
+        return new java.util.ArrayList<>(List.of(
             "Proveer rascadores adecuados para el mantenimiento de sus uñas y reducir el estrés.",
             "Limpiar la caja de arena diariamente y realizar un cambio total semanalmente.",
             "Asegurar una dieta alta en proteínas y mantener agua fresca siempre disponible."
-        );
+        ));
     }
 
     @Override

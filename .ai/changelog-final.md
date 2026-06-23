@@ -34,6 +34,11 @@ Esta fase concluye el desarrollo del sistema implementando mejoras críticas de 
 * **Diseño Adaptable en Reportes:** Reestructuración del panel de filtros en `ReportesView` implementando la propiedad `wrap` de MigLayout para evitar cortes visuales en pantallas angostas.
 * **Navegación Directa de Búsqueda:** Adición de una columna "Acción" con renderizador y editor personalizados para un botón "Ver" que navega directamente a la mascota seleccionada.
 
+### 6. Hotfixes QA Final
+* **Resolución de Cierre Prematuro de ResultSet (Database):** Corrección en `AdopcionDAOH2Impl` (métodos `buscarPorMascotaId`, `obtenerAdopciones` y `obtenerAdopcionPorId`) donde las consultas anidadas a otros DAOs sobre la misma conexión estática compartida causaban el cierre de la conexión y por consiguiente de la declaración de ResultSet activa en bucle, arrojando `JdbcSQLNonTransientException: The object is already closed`. Se solucionó almacenando los identificadores intermedios en una lista temporal en memoria e instanciando los modelos de dominio fuera del ciclo de vida del cursor SQL.
+* **Eliminación Definitiva de Inmutabilidad en UI (Crash EDT):** Se reemplazó el uso de `List.of()` en las recomendaciones de cuidado de las mascotas (`RecomendacionAve`, `RecomendacionGato`, `RecomendacionPerro` y los modelos `Ave`, `Gato`, `Perro`) por `new ArrayList<>(List.of(...))` mutables, previniendo crashes persistentes por `UnsupportedOperationException` cuando la UI intenta limpiar o alterar estas listas en el EDT.
+* **Rediseño del Layout de Filtros (ReportesView):** Se reconstruyó el panel superior usando el MigLayout `insets 10, fillx`, con las restricciones de columnas `[][150!][][150!][push][]`. Los botones de filtrar y limpiar se movieron a un subpanel con altura fija de `h 35!` alineados simétricamente a la derecha.
+
 ---
 
 ## Estado del Roadmap

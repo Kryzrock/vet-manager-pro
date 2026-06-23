@@ -22,11 +22,11 @@ public class Ave extends Mascota {
 
     @Override
     public List<String> obtenerRecomendacionesCuidado() {
-        return List.of(
+        return new java.util.ArrayList<>(List.of(
             "🐦 Jaula espaciosa con perchas naturales.",
             "🐦 Dieta balanceada de semillas, frutas y verduras.",
             "🐦 Limpieza de jaula y agua fresca diariamente."
-        );
+        ));
     }
 
     @Override
