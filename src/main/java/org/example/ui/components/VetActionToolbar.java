@@ -17,14 +17,9 @@ public class VetActionToolbar extends JPanel {
     private final JButton btnNuevaMascota;
 
     public VetActionToolbar() {
-        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[grow][]", "center"));
+        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[push][]", "center"));
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.decode("#E2E8F0"))); // Borde inferior Slate-200
-
-        // Título de la sección (H1 Page Title - 24px Bold)
-        JLabel lblTitle = new JLabel("Gestión de Mascotas");
-        lblTitle.setFont(new Font("Inter", Font.BOLD, 24));
-        lblTitle.setForeground(Color.decode("#0F172A")); // Slate-900
 
         // Botón Nueva Mascota (Estilo Primario: Sky Blue / #0EA5E9)
         btnNuevaMascota = new JButton("Nueva Mascota", FontIcon.of(MaterialDesignP.PLUS, 16, Color.WHITE));
@@ -38,8 +33,7 @@ public class VetActionToolbar extends JPanel {
                 BorderFactory.createEmptyBorder(8, 16, 8, 16)
         ));
 
-        add(lblTitle, "left");
-        add(btnNuevaMascota);
+        add(btnNuevaMascota, "al right, aligny center");
     }
 
     // Métodos para asignar ActionListeners

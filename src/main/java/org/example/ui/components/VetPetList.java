@@ -2,6 +2,8 @@ package org.example.ui.components;
 
 import net.miginfocom.swing.MigLayout;
 import org.example.models.Mascotas.Mascota;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignB;
+import org.kordamp.ikonli.swing.FontIcon;
 
 import javax.swing.*;
 import java.awt.*;
@@ -113,10 +115,18 @@ public class VetPetList extends JPanel {
             
             // Iconografía basada en la especie
             String especie = mascota.getEspecie();
+            lblIcon.setIcon(null);
+            lblIcon.setText("");
             if ("Perro".equalsIgnoreCase(especie)) {
                 lblIcon.setText("🐶");
             } else if ("Gato".equalsIgnoreCase(especie)) {
                 lblIcon.setText("🐱");
+            } else if ("Ave".equalsIgnoreCase(especie)) {
+                lblIcon.setIcon(FontIcon.of(
+                        MaterialDesignB.BIRD, 
+                        18, 
+                        isSelected ? Color.decode("#0F172A") : Color.decode("#0EA5E9")
+                ));
             } else {
                 lblIcon.setText("🐾");
             }

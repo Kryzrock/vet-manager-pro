@@ -2,6 +2,10 @@ package org.example.ui.components;
 
 import net.miginfocom.swing.MigLayout;
 import org.example.domain.recomendaciones.Recomendacion;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignB;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignP;
+import org.kordamp.ikonli.swing.FontIcon;
 
 import javax.swing.*;
 import java.awt.*;
@@ -39,14 +43,37 @@ public class VetRecommendationPanel extends JPanel {
         contentPanel.removeAll();
 
         // Título del Panel de Recomendaciones
-        JLabel lblTitle = new JLabel("RECOMENDACIONES AUTOMÁTICAS (POLIMORFISMO)");
+        JLabel lblTitle = new JLabel("RECOMENDACIONES DE CUIDADO");
         lblTitle.setFont(new Font("Inter", Font.BOLD, 11));
         lblTitle.setForeground(Color.decode("#64748B")); // Slate-500
         contentPanel.add(lblTitle, "wrap, gapbottom 4");
 
         if (rec != null) {
             for (String recomendacion : rec.obtenerRecomendaciones()) {
-                JLabel lblBullet = new JLabel(recomendacion);
+                String text = recomendacion;
+                org.kordamp.ikonli.Ikon iconCode = MaterialDesignP.PAW;
+                Color iconColor = Color.decode("#0EA5E9");
+                
+                if (text.startsWith("🐶")) {
+                    text = text.substring(2).trim();
+                    iconCode = MaterialDesignP.PAW;
+                    iconColor = Color.decode("#0EA5E9");
+                } else if (text.startsWith("🐱")) {
+                    text = text.substring(2).trim();
+                    iconCode = MaterialDesignC.CAT;
+                    iconColor = Color.decode("#6366F1");
+                } else if (text.startsWith("🐦")) {
+                    text = text.substring(2).trim();
+                    iconCode = MaterialDesignB.BIRD;
+                    iconColor = Color.decode("#10B981");
+                }
+                
+                FontIcon icon = FontIcon.of(iconCode, 20, iconColor);
+                icon.setIconSize(20);
+                
+                JLabel lblBullet = new JLabel(text);
+                lblBullet.setIcon(icon);
+                lblBullet.setIconTextGap(8);
                 lblBullet.setFont(new Font("Inter", Font.PLAIN, 12));
                 lblBullet.setForeground(Color.decode("#0F172A")); // Slate-900
                 contentPanel.add(lblBullet, "wrap");
