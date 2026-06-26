@@ -138,7 +138,9 @@ public class MascotasMasterDetailControllerImpl {
                 // Setear Fecha
                 if (selected.getFechaNacimiento() != null) {
                     java.util.Date d = selected.getFechaNacimiento();
-                    LocalDate localDate = d.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                    LocalDate localDate = (d instanceof java.sql.Date)
+                            ? ((java.sql.Date) d).toLocalDate()
+                            : new java.util.Date(d.getTime()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
                     form.getDatePicker().setDate(localDate);
                 }
 
