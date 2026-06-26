@@ -4,6 +4,7 @@ import net.miginfocom.swing.MigLayout;
 import org.example.domain.recomendaciones.Recomendacion;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignB;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignD;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignP;
 import org.kordamp.ikonli.swing.FontIcon;
 
@@ -56,7 +57,7 @@ public class VetRecommendationPanel extends JPanel {
                 
                 if (text.startsWith("🐶")) {
                     text = text.substring(2).trim();
-                    iconCode = MaterialDesignP.PAW;
+                    iconCode = MaterialDesignD.DOG;
                     iconColor = Color.decode("#0EA5E9");
                 } else if (text.startsWith("🐱")) {
                     text = text.substring(2).trim();

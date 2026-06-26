@@ -17,7 +17,7 @@ public class VetActionToolbar extends JPanel {
     private final JButton btnNuevaMascota;
 
     public VetActionToolbar() {
-        setLayout(new MigLayout("fillx, insets 0 0 12 0", "[push][]", "center"));
+        setLayout(new MigLayout("fillx, insets 10", "[push][]", "[center]"));
         setBackground(Color.WHITE);
         setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.decode("#E2E8F0"))); // Borde inferior Slate-200
 
@@ -33,7 +33,7 @@ public class VetActionToolbar extends JPanel {
                 BorderFactory.createEmptyBorder(8, 16, 8, 16)
         ));
 
-        add(btnNuevaMascota, "al right, aligny center");
+        add(btnNuevaMascota, "cell 1 0, al right, aligny center");
     }
 
     // Métodos para asignar ActionListeners

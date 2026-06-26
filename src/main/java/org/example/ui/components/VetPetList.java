@@ -3,6 +3,8 @@ package org.example.ui.components;
 import net.miginfocom.swing.MigLayout;
 import org.example.models.Mascotas.Mascota;
 import org.kordamp.ikonli.materialdesign2.MaterialDesignB;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
+import org.kordamp.ikonli.materialdesign2.MaterialDesignD;
 import org.kordamp.ikonli.swing.FontIcon;
 
 import javax.swing.*;
@@ -117,16 +119,23 @@ public class VetPetList extends JPanel {
             String especie = mascota.getEspecie();
             lblIcon.setIcon(null);
             lblIcon.setText("");
+            
+            org.kordamp.ikonli.Ikon iconCode = null;
+            Color iconColor = null;
+            
             if ("Perro".equalsIgnoreCase(especie)) {
-                lblIcon.setText("🐶");
+                iconCode = MaterialDesignD.DOG;
+                iconColor = isSelected ? Color.decode("#0F172A") : Color.decode("#0EA5E9");
             } else if ("Gato".equalsIgnoreCase(especie)) {
-                lblIcon.setText("🐱");
+                iconCode = MaterialDesignC.CAT;
+                iconColor = isSelected ? Color.decode("#0F172A") : Color.decode("#6366F1");
             } else if ("Ave".equalsIgnoreCase(especie)) {
-                lblIcon.setIcon(FontIcon.of(
-                        MaterialDesignB.BIRD, 
-                        18, 
-                        isSelected ? Color.decode("#0F172A") : Color.decode("#0EA5E9")
-                ));
+                iconCode = MaterialDesignB.BIRD;
+                iconColor = isSelected ? Color.decode("#0F172A") : Color.decode("#10B981");
+            }
+            
+            if (iconCode != null) {
+                lblIcon.setIcon(FontIcon.of(iconCode, 18, iconColor));
             } else {
                 lblIcon.setText("🐾");
             }
